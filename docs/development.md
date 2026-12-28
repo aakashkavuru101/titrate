@@ -24,6 +24,8 @@ Deliver an experimental, reproducible Tenryu baseline on a CPU. The working brea
 | Stand identity and paired references | Build the common-area crosswalk, then qualify existing reference candidates. | Area and join audit, paired-reference eligibility or a documented blocker. |
 | Deterministic baseline | Reconcile common stand area, apply documented carbon coefficients, and export a small historical area. | Reproducible run, verified units and area totals, manifest, GIS-readable output, explicit missing-data status. |
 
+The [observability addendum](observability.md) defines when tracing, scientific experiment tracking, and optional agent tools enter this lifecycle.
+
 ## Evidence requirements
 
 - Cite the primary source, version or observation date, and the specific table, section, or artifact supporting each factual claim.

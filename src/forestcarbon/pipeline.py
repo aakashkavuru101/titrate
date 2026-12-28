@@ -8,6 +8,7 @@ from contextlib import contextmanager
 from datetime import UTC, datetime
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from time import monotonic
 from uuid import uuid4
 
 import geopandas as gpd
@@ -17,7 +18,16 @@ from shapely.geometry import shape
 
 from . import __version__
 from .baseline import calculate, metric_crs
-from .contracts import EstimateBundle, Factors, Manifest, PreparedRun, RunConfig, Snapshot
+from .contracts import (
+    BASELINE_MODEL_ID,
+    EstimateBundle,
+    Factors,
+    Manifest,
+    PreparedRun,
+    RunConfig,
+    Snapshot,
+)
+from .observability import Trace, manifest_hash
 
 BLOCK = 1024 * 1024
 
@@ -73,7 +83,7 @@ def write_json(path, data):
 
 
 class Run:
-    def __init__(self, config_path, workspace=None):
+    def __init__(self, config_path, workspace=None, *, tracer=None, code_commit=None):
         self.config = RunConfig.model_validate(load_document(config_path))
         base = config_path.resolve().parent
         self.root = Path(workspace).resolve() if workspace else base / self.config.workspace
@@ -102,6 +112,10 @@ class Run:
             [source_record(asset) for asset in self.sources.values()],
         ]
         self.run_id = hashlib.sha256(canonical(self.identity)).hexdigest()
+        self.dataset_manifest_sha256 = manifest_hash(self.identity[1])
+        self.code_commit = code_commit
+        self.engine_sha256 = engine_hash()
+        self.trace = Trace(tracer)
 
     def cache_path(self, asset):
         return self.root / "cache" / asset.sha256 / asset.filename
@@ -119,6 +133,10 @@ class Run:
             "stage": stage,
             "status": status,
             "attempt": attempt,
+            "dataset_manifest_sha256": self.dataset_manifest_sha256,
+            "model_id": BASELINE_MODEL_ID,
+            "code_commit": self.code_commit,
+            "engine_sha256": self.engine_sha256,
             "at": datetime.now(UTC).isoformat(),
             **extra,
         }
@@ -128,21 +146,46 @@ class Run:
         finally:
             os.close(fd)
 
+    def span(self, name):
+        attributes = {
+            "titrate.run_id": self.run_id,
+            "titrate.dataset_manifest_sha256": self.dataset_manifest_sha256,
+            "titrate.model_id": BASELINE_MODEL_ID,
+            "titrate.engine_sha256": self.engine_sha256,
+        }
+        if self.code_commit is not None:
+            attributes["titrate.code_commit"] = self.code_commit
+        return self.trace.span(name, attributes)
+
     @contextmanager
     def stage(self, name, artifact):
         self.root.mkdir(parents=True, exist_ok=True)
         attempt = uuid4().hex
-        self._event(name, "started", attempt)
-        try:
-            yield
-        except KeyboardInterrupt:
-            self._event(name, "failed", attempt, error_type="Interrupted")
-            raise
-        except Exception as error:
-            self._event(name, "failed", attempt, error_type=type(error).__name__)
-            raise
-        else:
-            self._event(name, "completed", attempt, artifact=str(artifact))
+        started = monotonic()
+        with self.span(name) as trace_id:
+            context = {"trace_id": trace_id} if trace_id else {}
+            self._event(name, "started", attempt, **context)
+            try:
+                yield
+            except (Exception, KeyboardInterrupt) as error:
+                self._event(
+                    name,
+                    "failed",
+                    attempt,
+                    error_type=type(error).__name__,
+                    duration_seconds=monotonic() - started,
+                    **context,
+                )
+                raise
+            else:
+                self._event(
+                    name,
+                    "completed",
+                    attempt,
+                    artifact=str(artifact),
+                    duration_seconds=monotonic() - started,
+                    **context,
+                )
 
     def fetch(self, import_dir=None):
         with self.stage("fetch", self.root / "cache"):
@@ -227,12 +270,13 @@ class Run:
                 prepared.factors,
                 self.config.analysis_crs,
                 self.config.min_coverage,
+                trace_stage=self.span,
             )
             bundle = EstimateBundle(
                 schema_version=1,
                 run_id=self.run_id,
                 engine_version=__version__,
-                engine_sha256=engine_hash(),
+                engine_sha256=self.engine_sha256,
                 synthetic=self.config.synthetic,
                 analysis_crs=self.config.analysis_crs,
                 factors_version=prepared.factors.version,
@@ -252,7 +296,7 @@ class Run:
             artifact = bundle.model_dump(mode="json", exclude={"sources"}, by_alias=True)
             if bundle.run_id != self.run_id or bundle.sources != list(self.sources.values()):
                 raise ValueError("estimate artifact does not match the current run")
-            if artifact["engine_sha256"] != engine_hash():
+            if artifact["engine_sha256"] != self.engine_sha256:
                 raise ValueError("estimate artifact was produced by a different engine revision")
             if not artifact["estimates"]:
                 raise ValueError("no mapped stands are available to export")

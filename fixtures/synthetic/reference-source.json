@@ -1,0 +1,14 @@
+{
+  "asset_id": "synthetic-reference",
+  "filename": "reference.json",
+  "provider": "Titrate synthetic fixture",
+  "version": "v1",
+  "lineage": "Independent synthetic oracle for exercising report plumbing, not a measured reference",
+  "attribution": "Titrate synthetic fixture",
+  "license_id": "CC0-1.0",
+  "rights": "synthetic",
+  "allowed_uses": [
+    "benchmark"
+  ],
+  "sha256": "855f44db47f80facb659a870e057fe6b7b25738cebfa72eecb84c010a77b4faf"
+}

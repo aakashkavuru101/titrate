@@ -23,3 +23,18 @@ jobs:
       - run: uv run --no-sync python -m pytest -q
       - run: uv run --no-sync titrate --help
       - run: uv build
+
+  local-observability:
+    runs-on: ubuntu-latest
+    env:
+      MLFLOW_DISABLE_TELEMETRY: 'true'
+      MLFLOW_ENABLE_OTLP_EXPORTER: 'false'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync --extra telemetry --extra tracking
+      - run: uv run --no-sync python -c 'import mlflow, opentelemetry.sdk.trace'
+      - run: uv run --no-sync python -m pytest -q tests/test_observability.py tests/test_tracking.py
