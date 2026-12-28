@@ -170,9 +170,12 @@ class PreparedRun(Versioned):
     factors: Factors
 
 
+BASELINE_MODEL_ID = "B0-inventory-v1"
+
+
 class EstimateBundle(Versioned):
     run_id: str
-    model_id: Identifier = "B0-inventory-v1"
+    model_id: Identifier = BASELINE_MODEL_ID
     engine_version: str
     engine_sha256: str
     synthetic: bool

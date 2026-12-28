@@ -1,5 +1,7 @@
 .DS_Store
 /Open_Forest_Carbon_Model_Japan_Product_and_RD_Specification.pdf
+/carbon_engine_observability.pdf
+/carbon_engine_architecture.svg
 /.venv/
 /.cache/
 /runs/

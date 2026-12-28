@@ -43,3 +43,6 @@ environments = [
 
 [project.optional-dependencies]
 optical = ["numpy>=1.26", "rasterio>=1.4"]
+
+telemetry = ["opentelemetry-sdk>=1.30,<2"]
+tracking = ["mlflow>=3.8,<4"]

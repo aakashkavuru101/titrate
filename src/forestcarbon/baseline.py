@@ -1,6 +1,7 @@
 """Volume-based B0 baseline on common valid vector support."""
 
 from collections import defaultdict
+from contextlib import nullcontext
 from dataclasses import dataclass
 from math import fsum, isclose, isfinite
 
@@ -161,14 +162,19 @@ def estimate(stand_uid, dates, before, after, min_coverage):
     )
 
 
-def calculate(before, after, factors: Factors, analysis_crs, min_coverage):
+def calculate(before, after, factors: Factors, analysis_crs, min_coverage, *, trace_stage=None):
     if before.observed_at >= after.observed_at:
         raise ValueError("before observation must predate the after observation")
-    crs = metric_crs(analysis_crs)
-    left = prepare_snapshot(before, crs, factors)
-    right = prepare_snapshot(after, crs, factors)
+    scope = trace_stage or nullcontext
+    with scope("geospatial"):
+        crs = metric_crs(analysis_crs)
+        left = prepare_snapshot(before, crs, factors)
+        right = prepare_snapshot(after, crs, factors)
     dates = (before.observed_at, after.observed_at)
-    return [
-        estimate(stand_uid, dates, left.get(stand_uid, []), right.get(stand_uid, []), min_coverage)
-        for stand_uid in sorted(left.keys() | right.keys())
-    ]
+    with scope("computation"):
+        return [
+            estimate(
+                stand_uid, dates, left.get(stand_uid, []), right.get(stand_uid, []), min_coverage
+            )
+            for stand_uid in sorted(left.keys() | right.keys())
+        ]

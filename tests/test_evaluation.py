@@ -25,6 +25,7 @@ class EvaluationWorkflowTest(unittest.TestCase):
         import json
         import tempfile
         from pathlib import Path
+        from unittest.mock import patch
 
         from shapely.geometry import box, mapping
         from test_baseline import FIXTURE
@@ -96,6 +97,20 @@ class EvaluationWorkflowTest(unittest.TestCase):
             report = json.loads(output.read_text())
             self.assertTrue(report["synthetic"])
             self.assertAlmostEqual(report["models"]["B0-inventory-v1"]["delta_tC"]["bias"], 5)
+            self.assertEqual(
+                len(report["model_provenance"]["B0-inventory-v1"]["dataset_manifest_sha256"]), 64
+            )
+            tracking_output = root / "tracked.json"
+            with patch(
+                "forestcarbon.cli.log_benchmark", side_effect=OSError("tracker unavailable")
+            ):
+                self.assertEqual(
+                    main(
+                        arguments + [str(tracking_output), "--mlflow-dir", str(root / "tracking")]
+                    ),
+                    0,
+                )
+            self.assertEqual(output.read_bytes(), tracking_output.read_bytes())
             reference_data["pairs"][0]["geometry"] = mapping(box(0, 0, 180, 100))
             write_reference()
             blocked = root / "blocked.json"

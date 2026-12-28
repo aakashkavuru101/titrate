@@ -2,6 +2,7 @@
 
 import argparse
 import csv
+import hashlib
 import sys
 from pathlib import Path
 
@@ -13,8 +14,10 @@ from shapely.errors import ShapelyError
 from . import __version__
 from .contracts import EstimateBundle, Source
 from .evaluation import ReferenceSet, evaluate
-from .pipeline import Run, canonical, file_hash, load_document, write_json
+from .observability import Trace, code_commit, local_tracer
+from .pipeline import Run, canonical, file_hash, load_document, source_record, write_json
 from .register_audit import audit_register
+from .tracking import benchmark_provenance, log_benchmark
 
 
 def parser():
@@ -22,6 +25,9 @@ def parser():
         prog="titrate", description="Experimental stand-level forest carbon change analysis."
     )
     root.add_argument("--version", action="version", version=__version__)
+    root.add_argument(
+        "--code-commit", type=code_commit, help="Optional full Git commit for provenance"
+    )
     commands = root.add_subparsers(dest="command", required=True)
     for name, description in {
         "fetch": "Acquire and verify inputs, or import pinned local files.",
@@ -32,6 +38,7 @@ def parser():
         command = commands.add_parser(name, help=description, description=description)
         command.add_argument("config", type=Path, help="Path to a version 1 run config")
         command.add_argument("--workspace", type=Path, help="Override the configured run workspace")
+        command.add_argument("--trace", action="store_true", help="Write local OpenTelemetry spans")
         if name == "fetch":
             command.add_argument(
                 "--import-dir", type=Path, help="Use local files without network access"
@@ -58,6 +65,7 @@ def parser():
         help="Estimate bundle. Supply the baseline first for comparison.",
     )
     benchmark.add_argument("--output", type=Path, required=True)
+    benchmark.add_argument("--mlflow-dir", type=Path, help="Opt in to local SQLite MLflow tracking")
     optical = commands.add_parser("screen-optical", help="Screen prepared composites for NBR loss.")
     optical.add_argument("--before", type=Path, required=True)
     optical.add_argument("--after", type=Path, required=True)
@@ -70,22 +78,41 @@ def evaluate_command(args):
     asset = Source.model_validate(load_document(args.reference_source))
     if asset.rights not in {"approved", "synthetic"} or "benchmark" not in asset.allowed_uses:
         raise ValueError("reference is not approved for benchmark use")
-    if file_hash(args.reference) != asset.sha256:
+    reference_bytes = args.reference.read_bytes()
+    if hashlib.sha256(reference_bytes).hexdigest() != asset.sha256:
         raise ValueError("reference checksum mismatch")
-    reference = ReferenceSet.model_validate_json(args.reference.read_bytes())
+    reference = ReferenceSet.model_validate_json(reference_bytes)
     if reference.synthetic != (asset.rights == "synthetic"):
         raise ValueError("reference manifest and data classification do not agree")
-    models = [EstimateBundle.model_validate_json(path.read_bytes()) for path in args.estimate]
+    models = []
+    estimate_hashes = {}
+    for path in args.estimate:
+        payload = path.read_bytes()
+        model = EstimateBundle.model_validate_json(payload)
+        models.append(model)
+        estimate_hashes[model.model_id] = hashlib.sha256(payload).hexdigest()
     if any(source.sha256 == asset.sha256 for model in models for source in model.sources):
         raise ValueError("reference was also listed as an estimate input")
     report = evaluate(reference, models)
     report["reference_sha256"] = asset.sha256
-    report["estimate_sha256"] = {
-        model.model_id: file_hash(path) for model, path in zip(models, args.estimate, strict=True)
-    }
+    report["model_provenance"] = benchmark_provenance(models, source_record)
+    if args.code_commit is not None:
+        report["code_commit"] = args.code_commit
+    report["estimate_sha256"] = estimate_hashes
     args.output.parent.mkdir(parents=True, exist_ok=True)
     write_json(args.output, report)
     print(args.output)
+    if args.mlflow_dir is not None:
+        try:
+            run_id = log_benchmark(args.mlflow_dir, report, args.output, file_hash(args.output))
+        except Exception as error:  # noqa: BLE001 - tracking is optional and the report is already durable.
+            print(
+                f"titrate: local MLflow tracking failed ({type(error).__name__}). "
+                "The benchmark report was saved.",
+                file=sys.stderr,
+            )
+        else:
+            print(f"MLflow run: {run_id}", file=sys.stderr)
     return 2 if report["status"].startswith("blocked") else 0
 
 
@@ -117,15 +144,17 @@ def main(argv=None):
                 ).decode()
             )
             return 0
-        run = Run(args.config, args.workspace)
-        if args.command == "fetch":
-            result = run.fetch(args.import_dir)
-        elif args.command == "prepare":
-            result = run.prepare()
-        elif args.command == "estimate":
-            result = run.estimate()
-        else:
-            result = run.export(args.output)
+        run = Run(args.config, args.workspace, code_commit=args.code_commit)
+        with local_tracer(run.root / "spans.jsonl" if args.trace else None) as tracer:
+            run.trace = Trace(tracer)
+            if args.command == "fetch":
+                result = run.fetch(args.import_dir)
+            elif args.command == "prepare":
+                result = run.prepare()
+            elif args.command == "estimate":
+                result = run.estimate()
+            else:
+                result = run.export(args.output)
     except (
         ValueError,
         OSError,

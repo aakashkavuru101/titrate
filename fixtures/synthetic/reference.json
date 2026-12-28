@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "crs": "EPSG:6676",
+  "synthetic": true,
+  "pool": "living_aboveground",
+  "pairs": [
+    {
+      "reference_id": "synthetic-test-a",
+      "stand_uid": "stand-a",
+      "group": "synthetic-block-a",
+      "split": "test",
+      "basis": "synthetic",
+      "independent": true,
+      "event_class": "unknown",
+      "t0": "2024-03-31",
+      "t1": "2025-03-31",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              200,
+              0
+            ],
+            [
+              200,
+              100
+            ],
+            [
+              0,
+              100
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        ]
+      },
+      "c0_tc": 180,
+      "c1_tc": 25
+    }
+  ]
+}
