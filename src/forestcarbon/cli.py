@@ -45,6 +45,10 @@ def parser():
             )
         if name == "export":
             command.add_argument("--output", type=Path, required=True)
+    workflow = commands.add_parser("workflow", help="Run or resume the local synthetic baseline.")
+    workflow.add_argument("config", type=Path)
+    workflow.add_argument("--workspace", type=Path, required=True)
+    workflow.add_argument("--import-dir", type=Path, required=True)
     audit = commands.add_parser(
         "audit-register", help="Audit local register keys and blank fields."
     )
@@ -129,6 +133,15 @@ def main(argv=None):
                     "install Titrate with the optical extra to screen imagery"
                 ) from error
             print(screen(args.before, args.after, args.output, args.threshold))
+            return 0
+        if args.command == "workflow":
+            from .workflow import run_workflow
+
+            print(
+                run_workflow(
+                    args.config, args.workspace, args.import_dir, code_commit=args.code_commit
+                )
+            )
             return 0
         if args.command == "evaluate":
             return evaluate_command(args)
