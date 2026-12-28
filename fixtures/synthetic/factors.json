@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "version": "synthetic-v1",
+  "synthetic": true,
+  "factors": [
+    {
+      "species": "sugi",
+      "min_age_years": 0,
+      "max_age_years": 100,
+      "wood_density_mg_m3": 0.4,
+      "biomass_expansion": 1.5,
+      "carbon_fraction": 0.5,
+      "citation": "Synthetic coefficient for arithmetic tests only"
+    }
+  ]
+}

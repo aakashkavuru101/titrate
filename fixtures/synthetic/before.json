@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "observed_at": "2024-03-31",
+  "crs": "EPSG:6676",
+  "parts": [
+    {
+      "source_row_id": "B01",
+      "stand_uid": "stand-a",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              200,
+              0
+            ],
+            [
+              200,
+              100
+            ],
+            [
+              0,
+              100
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        ]
+      },
+      "components": [
+        {
+          "species": "sugi",
+          "age_years": 40,
+          "volume": 600,
+          "basis": "m3_total"
+        }
+      ]
+    },
+    {
+      "source_row_id": "B02",
+      "stand_uid": "stand-b",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              200,
+              0
+            ],
+            [
+              300,
+              0
+            ],
+            [
+              300,
+              100
+            ],
+            [
+              200,
+              100
+            ],
+            [
+              200,
+              0
+            ]
+          ]
+        ]
+      },
+      "components": [
+        {
+          "species": "sugi",
+          "age_years": 40,
+          "volume": 200,
+          "basis": "m3_per_ha"
+        }
+      ]
+    }
+  ]
+}

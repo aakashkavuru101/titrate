@@ -6,6 +6,8 @@ Titrate is the repository for Open Forest Carbon Model, a Japan-first research p
 
 The first milestone is a reproducible, CPU-executable historical baseline for a small pilot area. The proposed output includes before and after stock, signed change, coverage, uncertainty, and provenance. Independent paired observations with suitable reuse terms are required to validate harvest-loss accuracy. The project is in research and development.
 
+- [Run the offline synthetic example](docs/quickstart.md)
+- [Source audit and validation status](docs/research-status.md)
 - [Development lifecycle and research gates](docs/development.md)
 - [Development tools and plugin setup](docs/tooling.md)
 

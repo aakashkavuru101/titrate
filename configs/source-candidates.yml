@@ -1,0 +1,59 @@
+schema_version: 1
+# Discovery only. No entry grants approval to use, train on, or redistribute an asset.
+candidates:
+  - id: shizuoka-tenryu-register-2024
+    portal: https://opendata.pref.shizuoka.jp/dataset/11738.html
+    asset_url: https://opendata.pref.shizuoka.jp/dataset/11738/resource/97124/天竜_森林簿20240331.csv
+    codebook_url: https://opendata.pref.shizuoka.jp/dataset/11738/resource/97122/R6森林簿コード表（詳細版）.docx
+    snapshot_date: 2024-03-31
+    portal_license_label: CC BY
+    status: portal_verified_bytes_unverified
+  - id: shizuoka-tenryu-plan-2024
+    portal: https://opendata.pref.shizuoka.jp/dataset/11739.html
+    asset_url: https://opendata.pref.shizuoka.jp/dataset/11739/resource/97127/天竜_計画図20240331.zip
+    snapshot_date: 2024-03-31
+    portal_license_label: CC BY
+    status: portal_verified_bytes_unverified
+  - id: shizuoka-tenryu-register-2025
+    portal: https://opendata.pref.shizuoka.jp/dataset/12530.html
+    snapshot_date: 2025-03-31
+    status: portal_verified_bytes_unverified
+  - id: shizuoka-tenryu-plan-2025
+    portal: https://opendata.pref.shizuoka.jp/dataset/12528.html
+    snapshot_date: 2025-03-31
+    status: portal_verified_bytes_unverified
+  - id: shizuoka-tenryu-register-2026
+    portal: https://opendata.pref.shizuoka.jp/dataset/12830.html
+    snapshot_date: 2026-03-31
+    status: portal_verified_bytes_unverified
+  - id: shizuoka-tenryu-plan-2026
+    portal: https://opendata.pref.shizuoka.jp/dataset/12827.html
+    snapshot_date: 2026-03-31
+    status: portal_verified_bytes_unverified
+  - id: shizuoka-forest-resource-analysis
+    portal: https://opendata.pref.shizuoka.jp/dataset/12839.html
+    status: portal_verified_bytes_unverified
+  - id: forestry-agency-nfi
+    portal: https://www.rinya.maff.go.jp/j/keikaku/tayouseichousa/
+    status: reference_candidate
+  - id: monitoring-sites-1000
+    portal: https://www.biodic.go.jp/moni1000/data_file/TreeDataPackage.pdf
+    status: reference_candidate
+  - id: himi-midori-repeat-surveys
+    portal: https://www.rinya.maff.go.jp/j/keikaku/smartforest/attach/pdf/smart_forestry-86.pdf#page=8
+    status: reference_candidate
+  - id: shizuoka-university-tenryu
+    portal: https://wwp.shizuoka.ac.jp/agr-fc-forecol/?page_id=145
+    status: reference_candidate
+  - id: sentinel-2-l2a
+    portal: https://sentiwiki.copernicus.eu/web/s2-products
+    status: candidate
+  - id: landsat-c2-level2
+    portal: https://www.usgs.gov/landsat-missions/landsat-collection-2-level-2-science-products/
+    status: candidate
+  - id: ffpri-annual-structural-maps
+    portal: https://zenodo.org/records/18608780
+    status: comparator_candidate
+  - id: ministry-carbon-factors
+    portal: https://policies.env.go.jp/earth/ghg-santeikohyo/files/manual/99_appendix_forest_carbon_changes.pdf
+    status: coefficient_candidate

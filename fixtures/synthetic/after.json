@@ -1,0 +1,124 @@
+{
+  "schema_version": 1,
+  "observed_at": "2025-03-31",
+  "crs": "EPSG:6676",
+  "parts": [
+    {
+      "source_row_id": "A01",
+      "stand_uid": "stand-a",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              120,
+              0
+            ],
+            [
+              120,
+              100
+            ],
+            [
+              0,
+              100
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        ]
+      },
+      "components": [
+        {
+          "species": "sugi",
+          "age_years": 40,
+          "volume": 50,
+          "basis": "m3_per_ha"
+        }
+      ]
+    },
+    {
+      "source_row_id": "A02",
+      "stand_uid": "stand-a",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              120,
+              0
+            ],
+            [
+              200,
+              0
+            ],
+            [
+              200,
+              100
+            ],
+            [
+              120,
+              100
+            ],
+            [
+              120,
+              0
+            ]
+          ]
+        ]
+      },
+      "components": [
+        {
+          "species": "sugi",
+          "age_years": 40,
+          "volume": 40,
+          "basis": "m3_total"
+        }
+      ]
+    },
+    {
+      "source_row_id": "A03",
+      "stand_uid": "stand-b",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              200,
+              0
+            ],
+            [
+              300,
+              0
+            ],
+            [
+              300,
+              100
+            ],
+            [
+              200,
+              100
+            ],
+            [
+              200,
+              0
+            ]
+          ]
+        ]
+      },
+      "components": [
+        {
+          "species": "sugi",
+          "age_years": 40,
+          "volume": null,
+          "basis": "m3_total"
+        }
+      ]
+    }
+  ]
+}

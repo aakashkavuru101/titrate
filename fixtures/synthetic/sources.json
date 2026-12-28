@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "assets": [
+    {
+      "asset_id": "before",
+      "provider": "Titrate synthetic fixture",
+      "filename": "before.json",
+      "version": "v1",
+      "lineage": "Generated for offline tests",
+      "attribution": "Titrate synthetic fixture",
+      "license_id": "CC0-1.0",
+      "rights": "synthetic",
+      "allowed_uses": [
+        "baseline"
+      ],
+      "sha256": "14f3746dd85e35880037f400231798adf0d842879ad3907436a6a98937ff2f6d"
+    },
+    {
+      "asset_id": "after",
+      "provider": "Titrate synthetic fixture",
+      "filename": "after.json",
+      "version": "v1",
+      "lineage": "Generated for offline tests",
+      "attribution": "Titrate synthetic fixture",
+      "license_id": "CC0-1.0",
+      "rights": "synthetic",
+      "allowed_uses": [
+        "baseline"
+      ],
+      "sha256": "96ad8df9372b48a20738501a6ae7da53e51f37386743f3fe1cbfe17f05b540a8"
+    },
+    {
+      "asset_id": "factors",
+      "provider": "Titrate synthetic fixture",
+      "filename": "factors.json",
+      "version": "synthetic-v1",
+      "lineage": "Generated for offline tests",
+      "attribution": "Titrate synthetic fixture",
+      "license_id": "CC0-1.0",
+      "rights": "synthetic",
+      "allowed_uses": [
+        "baseline"
+      ],
+      "sha256": "0fd879f48339208b22ee971b35b4b57eaa4ee19badd978aeb0eae2fd37e3a91f"
+    }
+  ]
+}
