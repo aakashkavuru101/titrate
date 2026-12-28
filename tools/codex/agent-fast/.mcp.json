@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "agent-fast": {
+      "command": "npx",
+      "args": ["--yes", "@aakashkavuru101/agent-fast@0.4.0", "mcp"]
+    }
+  }
+}

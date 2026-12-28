@@ -1,0 +1,10 @@
+{
+  "name": "agent-fast",
+  "version": "0.1.0",
+  "description": "Agent-fast browser automation for Titrate.",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Agent-fast",
+    "shortDescription": "Browse and collect source evidence with Agent-fast."
+  }
+}
