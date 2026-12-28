@@ -2,6 +2,8 @@
 
 [日本語](research-status.ja.md)
 
+The [Tenryu pilot and reference screening](tenryu-pilot.md) records the selected sample and remaining gates.
+
 See the [Tenryu sample audit](tenryu-sample-audit.md) for acquisition and source checks.
 
 The [candidate ledger](../configs/source-candidates.yml) records discovery leads. It grants no

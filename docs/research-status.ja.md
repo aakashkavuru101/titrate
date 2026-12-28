@@ -2,6 +2,8 @@
 
 [English](research-status.md)
 
+[天竜の林分パイロットと参照データの判定](tenryu-pilot.ja.md)に選定結果を記録しました。
+
 [天竜サンプルの取得と監査手順](tenryu-sample-audit.ja.md)を追加しました。
 
 [候補資料台帳](../configs/source-candidates.yml)は調査候補を示すもので、利用を承認するものでは

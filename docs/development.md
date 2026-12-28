@@ -13,6 +13,9 @@ Work in rapid agile iterations. Keep batches small, use the latest evidence to r
 
 Work from a phase branch. After the phase batches meet their acceptance criteria, run applicable tests and Katsuo quality checks, update both languages, and open the phase PR. Include the reproducible evidence, any failed or unavailable checks, and open decisions. Close the phase after review and merge.
 
+Before opening each phase PR, report the batch count, task count, and a short summary of
+completed work, verification, and any downstream blockers. Include this summary in the PR.
+
 ## First milestone
 
 Deliver an experimental, reproducible Tenryu baseline on a CPU. The working breakdown below follows the specification's first development sprint (p. 22) and reference protocol (p. 17).
