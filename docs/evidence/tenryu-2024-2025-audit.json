@@ -1,0 +1,119 @@
+{
+  "cross_year": {
+    "different_geometries": 1160,
+    "same_text_key_one_to_one_valid_both_years": 173283,
+    "topologically_equal_geometries": 172123
+  },
+  "same_codebook_bytes": true,
+  "schema_version": 1,
+  "sha256": {
+    "codebook-2024.docx": "58772bace7769e53846f0f09ecb71aa70d6c3fcaebc6653347b8188536a88e10",
+    "codebook-2025.docx": "58772bace7769e53846f0f09ecb71aa70d6c3fcaebc6653347b8188536a88e10",
+    "plan-2024.zip": "92420cf3e465c085185bd4cbd6a623264151eca5395d600b63ac862e7b9a9bcf",
+    "plan-2025.zip": "78a5b06e375f1a04b5aa77f856ec4d0a3150aad2a45801754ea2602d1d5cc211",
+    "register-2024.csv": "d48fe4ff3c70917c69abf56c70b73bacd3a400be683472021a864b82bbf06223",
+    "register-2025.xlsx": "d9c70a3038a7950308a1ef482401be61a9d1f44330b7276f91d4388847fdd0a0"
+  },
+  "years": {
+    "2024": {
+      "composite_join": {
+        "map_distinct": 263636,
+        "map_duplicate_groups": 5,
+        "matching": 263636,
+        "one_to_one": 263631,
+        "register_distinct": 267262,
+        "register_duplicate_groups": 5
+      },
+      "join": {
+        "map_only_text_keys": 0,
+        "matching_text_keys": 218564,
+        "matching_text_keys_by_cardinality": {
+          "many_to_many": 43386,
+          "one_to_one": 175178
+        },
+        "one_to_one_with_valid_geometry": 175106,
+        "register_only_text_keys": 3169
+      },
+      "map": {
+        "crs": "EPSG:6676",
+        "distinct_text_keys": 218564,
+        "duplicate_text_key_groups": 43386,
+        "features": 263641,
+        "largest_text_key_group": 9,
+        "missing_text_key_features": 0,
+        "unusable_geometries": 157
+      },
+      "register": {
+        "blank_fields": {
+          "KEY1": 0,
+          "材積": 0,
+          "林齢": 0,
+          "樹種CD": 0,
+          "面積": 0
+        },
+        "columns": 87,
+        "distinct_text_keys": 221733,
+        "duplicate_text_key_groups": 43827,
+        "encoding": "cp932",
+        "formula_or_error_rows": 0,
+        "key_value_types": {
+          "str": 267267
+        },
+        "largest_text_key_group": 9,
+        "malformed_rows": 0,
+        "rows": 267267
+      }
+    },
+    "2025": {
+      "composite_join": {
+        "map_distinct": 261471,
+        "map_duplicate_groups": 19,
+        "matching": 261471,
+        "one_to_one": 261452,
+        "register_distinct": 265072,
+        "register_duplicate_groups": 19
+      },
+      "join": {
+        "map_only_text_keys": 0,
+        "matching_text_keys": 216633,
+        "matching_text_keys_by_cardinality": {
+          "many_to_many": 43197,
+          "one_to_one": 173436
+        },
+        "one_to_one_with_valid_geometry": 173364,
+        "register_only_text_keys": 3148
+      },
+      "map": {
+        "crs": "EPSG:6676",
+        "distinct_text_keys": 216633,
+        "duplicate_text_key_groups": 43197,
+        "features": 261490,
+        "largest_text_key_group": 9,
+        "missing_text_key_features": 0,
+        "unusable_geometries": 158
+      },
+      "register": {
+        "blank_fields": {
+          "KEY1": 0,
+          "材積": 0,
+          "林齢": 0,
+          "樹種CD": 0,
+          "面積": 0
+        },
+        "columns": 87,
+        "distinct_text_keys": 219781,
+        "duplicate_text_key_groups": 43634,
+        "encoding": null,
+        "formula_or_error_rows": 0,
+        "header_row": 1,
+        "key_value_types": {
+          "str": 265091
+        },
+        "largest_text_key_group": 9,
+        "malformed_rows": 0,
+        "rows": 265091,
+        "sheet": "Sheet1"
+      }
+    }
+  }
+}

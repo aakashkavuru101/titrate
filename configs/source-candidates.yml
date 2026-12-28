@@ -1,5 +1,6 @@
 schema_version: 1
 portal_terms: https://opendata.pref.shizuoka.jp/privacy.html
+sample_audit: docs/evidence/tenryu-2024-2025-audit.json
 # Discovery only. No entry grants approval to use, train on, or redistribute an asset.
 candidates:
   - id: shizuoka-tenryu-register-2024
@@ -9,14 +10,14 @@ candidates:
     snapshot_date: 2024-03-31
     portal_updated_at: 2025-03-10
     portal_license_label: CC BY
-    status: portal_verified_bytes_unverified
+    status: bytes_verified_aggregate_audited
   - id: shizuoka-tenryu-plan-2024
     portal: https://opendata.pref.shizuoka.jp/dataset/11739.html
     asset_url: https://opendata.pref.shizuoka.jp/dataset/11739/resource/97127/天竜_計画図20240331.zip
     snapshot_date: 2024-03-31
     portal_updated_at: 2024-12-26
     portal_license_label: CC BY
-    status: portal_verified_bytes_unverified
+    status: bytes_verified_aggregate_audited
   - id: shizuoka-tenryu-register-2025
     portal: https://opendata.pref.shizuoka.jp/dataset/12530.html
     asset_url: https://opendata.pref.shizuoka.jp/dataset/12530/resource/103952/天竜_森林簿20250331.xlsx
@@ -24,14 +25,14 @@ candidates:
     snapshot_date: 2025-03-31
     portal_updated_at: 2025-08-19
     portal_license_label: CC BY
-    status: portal_verified_bytes_unverified
+    status: bytes_verified_aggregate_audited
   - id: shizuoka-tenryu-plan-2025
     portal: https://opendata.pref.shizuoka.jp/dataset/12528.html
     asset_url: https://opendata.pref.shizuoka.jp/dataset/12528/resource/103946/天竜_計画図20250331.zip
     snapshot_date: 2025-03-31
     portal_updated_at: 2025-08-19
     portal_license_label: CC BY
-    status: portal_verified_bytes_unverified
+    status: bytes_verified_aggregate_audited
   - id: shizuoka-tenryu-register-2026
     portal: https://opendata.pref.shizuoka.jp/dataset/12830.html
     snapshot_date: 2026-03-31
