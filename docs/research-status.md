@@ -2,6 +2,8 @@
 
 [日本語](research-status.ja.md)
 
+See the [Tenryu sample audit](tenryu-sample-audit.md) for acquisition and source checks.
+
 The [candidate ledger](../configs/source-candidates.yml) records discovery leads. It grants no
 permission to use the assets. The Shizuoka portal lists the 2024 Tenryu CSV and its detailed
 codebook, both with a CC BY label. It describes the register and planning polygons as indirectly
@@ -22,7 +24,7 @@ review before any source can qualify for the independent change benchmark.
 
 | Gate | Current evidence | Required next evidence |
 | --- | --- | --- |
-| Repository and environment | Local source, bilingual specs, CI workflow, synthetic tests, macOS ARM dependency pins. | Authenticated GitHub publication and phase PR. Run CI on Linux and verify plugins. |
+| Repository and environment | Public GitHub repository, phase PR #1, synthetic tests, and macOS ARM dependency pins. | Confirm PR review, Linux CI, and plugin operation. |
 | Real B0 sample | Verified portal metadata, candidate URLs, normalized-input contract and aggregate register audit tool. | Approved original bytes, hashes, mapping to normalized records, join audit, and peer-reviewed coefficient table. |
 | Optical and comparator work | Product documentation, candidate sources, and synthetic tests for aligned NBR screening. | Pinned imagery and quality masks, comparable dates and support, B1/B2 runs. |
 | Harvest-loss benchmark | Evaluation harness including a synthetic report. No qualified real pairs in the workspace. | Eligible independent pairs, frozen splits and thresholds, complete lineage review and matching prediction artifacts. |

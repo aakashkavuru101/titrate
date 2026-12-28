@@ -65,7 +65,8 @@ def density(part, area_ha, factors):
                 row
                 for row in factors.factors
                 if row.species == component.species
-                and row.min_age_years <= component.age_years <= row.max_age_years
+                and row.min_age_years <= component.age_years
+                and (row.max_age_years is None or component.age_years <= row.max_age_years)
             ),
             None,
         )

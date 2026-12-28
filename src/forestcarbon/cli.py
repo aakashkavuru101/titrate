@@ -41,8 +41,10 @@ def parser():
     audit = commands.add_parser(
         "audit-register", help="Audit local register keys and blank fields."
     )
-    audit.add_argument("csv_file", type=Path)
-    audit.add_argument("--encoding", required=True)
+    audit.add_argument("file", type=Path, help="Local CSV or XLSX register")
+    audit.add_argument("--encoding", help="Required source encoding for CSV")
+    audit.add_argument("--sheet", help="Worksheet name for multi-sheet XLSX")
+    audit.add_argument("--header-row", type=int, default=1, help="1-based header row")
     audit.add_argument("--key", action="append", required=True)
     audit.add_argument("--field", action="append", default=[])
     benchmark = commands.add_parser(
@@ -109,10 +111,12 @@ def main(argv=None):
             sys.stdout.write(
                 canonical(
                     audit_register(
-                        args.csv_file,
+                        args.file,
                         args.encoding,
                         args.key,
                         args.field,
+                        sheet=args.sheet,
+                        header_row=args.header_row,
                     )
                 ).decode()
             )

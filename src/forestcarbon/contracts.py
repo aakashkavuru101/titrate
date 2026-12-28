@@ -114,7 +114,7 @@ class Snapshot(Versioned):
 class Factor(Contract):
     species: str
     min_age_years: int = Field(ge=0)
-    max_age_years: int = Field(ge=0)
+    max_age_years: int | None = Field(ge=0)
     wood_density_mg_m3: float = Field(gt=0)
     biomass_expansion: float = Field(ge=1)
     carbon_fraction: float = Field(gt=0, le=1)
@@ -122,7 +122,7 @@ class Factor(Contract):
 
     @model_validator(mode="after")
     def age_range(self):
-        if self.max_age_years < self.min_age_years:
+        if self.max_age_years is not None and self.max_age_years < self.min_age_years:
             raise ValueError("factor age range is out of order")
         return self
 
@@ -134,9 +134,10 @@ class Factors(Versioned):
 
     @model_validator(mode="after")
     def nonoverlapping_age_ranges(self):
-        last_age: dict[str, int] = {}
+        last_age: dict[str, int | None] = {}
         for row in sorted(self.factors, key=lambda item: (item.species, item.min_age_years)):
-            if row.min_age_years <= last_age.get(row.species, -1):
+            previous_max = last_age.get(row.species, -1)
+            if previous_max is None or row.min_age_years <= previous_max:
                 raise ValueError(f"overlapping factor age ranges for {row.species}")
             last_age[row.species] = row.max_age_years
         return self

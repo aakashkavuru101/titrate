@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "version": "moe-table3-candidate-v1",
+  "synthetic": false,
+  "factors": [
+    {
+      "species": "sugi",
+      "min_age_years": 0,
+      "max_age_years": 20,
+      "wood_density_mg_m3": 0.31,
+      "biomass_expansion": 1.57,
+      "carbon_fraction": 0.51,
+      "citation": "Japan MOE forest carbon stock change manual, p. 16, Table 3 (factor table 1-1): https://policies.env.go.jp/earth/ghg-santeikohyo/files/manual/99_appendix_forest_carbon_changes.pdf#page=16"
+    },
+    {
+      "species": "sugi",
+      "min_age_years": 21,
+      "max_age_years": null,
+      "wood_density_mg_m3": 0.31,
+      "biomass_expansion": 1.23,
+      "carbon_fraction": 0.51,
+      "citation": "Japan MOE forest carbon stock change manual, p. 16, Table 3 (factor table 1-1): https://policies.env.go.jp/earth/ghg-santeikohyo/files/manual/99_appendix_forest_carbon_changes.pdf#page=16"
+    },
+    {
+      "species": "hinoki",
+      "min_age_years": 0,
+      "max_age_years": 20,
+      "wood_density_mg_m3": 0.41,
+      "biomass_expansion": 1.55,
+      "carbon_fraction": 0.51,
+      "citation": "Japan MOE forest carbon stock change manual, p. 16, Table 3 (factor table 1-1): https://policies.env.go.jp/earth/ghg-santeikohyo/files/manual/99_appendix_forest_carbon_changes.pdf#page=16"
+    },
+    {
+      "species": "hinoki",
+      "min_age_years": 21,
+      "max_age_years": null,
+      "wood_density_mg_m3": 0.41,
+      "biomass_expansion": 1.24,
+      "carbon_fraction": 0.51,
+      "citation": "Japan MOE forest carbon stock change manual, p. 16, Table 3 (factor table 1-1): https://policies.env.go.jp/earth/ghg-santeikohyo/files/manual/99_appendix_forest_carbon_changes.pdf#page=16"
+    }
+  ]
+}
