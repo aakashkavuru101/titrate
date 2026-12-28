@@ -1,0 +1,34 @@
+{
+  "common_register_composite_keys": 264913,
+  "crs": "EPSG:6676",
+  "eligible_by_species": {
+    "hinoki": 3033,
+    "sugi": 8734
+  },
+  "excluded": {
+    "changed_geometry": 107,
+    "duplicate_composite": 5,
+    "invalid_geometry": 5,
+    "missing_polygon": 3584,
+    "multi_component_key": 87967,
+    "unsupported_register_attributes": 161478
+  },
+  "schema_version": 1,
+  "selected_common_area_m2": 7201.11380000055,
+  "selected_stands": 2,
+  "selection_rule": "first sorted sugi key with a non-overlapping hinoki, then nearest hinoki",
+  "snapshot_dates": [
+    "2024-03-31",
+    "2025-03-31"
+  ],
+  "source_sha256": {
+    "codebook-2024.docx": "58772bace7769e53846f0f09ecb71aa70d6c3fcaebc6653347b8188536a88e10",
+    "codebook-2025.docx": "58772bace7769e53846f0f09ecb71aa70d6c3fcaebc6653347b8188536a88e10",
+    "plan-2024.zip": "92420cf3e465c085185bd4cbd6a623264151eca5395d600b63ac862e7b9a9bcf",
+    "plan-2025.zip": "78a5b06e375f1a04b5aa77f856ec4d0a3150aad2a45801754ea2602d1d5cc211",
+    "register-2024.csv": "d48fe4ff3c70917c69abf56c70b73bacd3a400be683472021a864b82bbf06223",
+    "register-2025.xlsx": "d9c70a3038a7950308a1ef482401be61a9d1f44330b7276f91d4388847fdd0a0"
+  },
+  "status": "candidate_only",
+  "volume_basis": null
+}
