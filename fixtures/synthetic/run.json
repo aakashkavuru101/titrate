@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "source_manifest": "sources.json",
+  "before_asset": "before",
+  "after_asset": "after",
+  "factors_asset": "factors",
+  "synthetic": true,
+  "analysis_crs": "EPSG:6676",
+  "workspace": "work"
+}
