@@ -100,6 +100,14 @@ class BaselineTest(unittest.TestCase):
         self.assertEqual(result.coverage, 0.5)
         self.assertIn("insufficient_coverage", result.reasons)
 
+    def test_mixed_date_basis_is_rejected(self):
+        before = snapshot("2024-03-31", part("before", self.area, 600))
+        after = snapshot("2025-03-31", part("after", self.area, 600)).model_copy(
+            update={"date_basis": "planning_snapshot"}
+        )
+        with self.assertRaisesRegex(ValueError, "dates cannot be combined"):
+            self.result(before, after)
+
     def test_overlapping_inputs_are_rejected(self):
         before = snapshot(
             "2024-03-31",

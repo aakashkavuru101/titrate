@@ -2,6 +2,8 @@
 
 [日本語](research-status.ja.md)
 
+The [Tenryu B0 guide](tenryu-b0.md) describes the reproducible provisional pilot and reviewed-input workflow.
+
 The [candidate ledger](../configs/source-candidates.yml) records discovery leads. It grants no
 permission to use the assets. The Shizuoka portal lists the 2024 Tenryu CSV and its detailed
 codebook, both with a CC BY label. It describes the register and planning polygons as indirectly

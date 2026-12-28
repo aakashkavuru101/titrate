@@ -17,7 +17,7 @@ import yaml
 from shapely.geometry import shape
 
 from . import __version__
-from .baseline import calculate, metric_crs
+from .baseline import calculate, metric_crs, validate_period
 from .contracts import (
     BASELINE_MODEL_ID,
     EstimateBundle,
@@ -51,7 +51,10 @@ def load_document(path):
 
 
 def source_record(asset):
-    return asset.model_dump(mode="json", exclude={"allowed_uses"}) | {
+    exclude = {"allowed_uses"}
+    if asset.snapshot_date is None:
+        exclude.add("snapshot_date")
+    return asset.model_dump(mode="json", exclude=exclude) | {
         "allowed_uses": sorted(asset.allowed_uses)
     }
 
@@ -224,11 +227,19 @@ class Run:
     def _snapshot(self, asset_id):
         asset = self.sources[asset_id]
         snapshot = Snapshot.model_validate_json(self.source_path(asset_id).read_bytes())
-        if not self.config.synthetic and (
-            asset.acquisition_start is None
-            or not asset.acquisition_start <= snapshot.observed_at <= asset.acquisition_end
-        ):
-            raise ValueError(f"observation date for {asset_id} is outside its acquisition record")
+        if not self.config.synthetic:
+            if snapshot.date_basis == "planning_snapshot":
+                if asset.snapshot_date != snapshot.observed_at:
+                    raise ValueError(
+                        f"planning snapshot date for {asset_id} does not match its manifest"
+                    )
+            elif (
+                asset.acquisition_start is None
+                or not asset.acquisition_start <= snapshot.observed_at <= asset.acquisition_end
+            ):
+                raise ValueError(
+                    f"observation date for {asset_id} is outside its acquisition record"
+                )
         return snapshot
 
     def _inputs(self):
@@ -241,8 +252,7 @@ class Run:
             raise ValueError("coefficient table and run disagree about synthetic data")
         if factors.version != self.sources[self.config.factors_asset].version:
             raise ValueError("coefficient table and manifest versions differ")
-        if before.observed_at >= after.observed_at:
-            raise ValueError("before observation must predate the after observation")
+        validate_period(before, after)
         metric_crs(self.config.analysis_crs)
         return PreparedRun(
             schema_version=1, run_id=self.run_id, before=before, after=after, factors=factors
@@ -252,7 +262,12 @@ class Run:
         target = self.root / "prepared.json"
         with self.stage("prepare", target):
             prepared = self._inputs()
-            write_json(target, prepared.model_dump(mode="json"))
+            exclude = (
+                {"before": {"date_basis"}, "after": {"date_basis"}}
+                if prepared.before.date_basis == "observation"
+                else None
+            )
+            write_json(target, prepared.model_dump(mode="json", exclude=exclude))
         return target
 
     def estimate(self):
@@ -280,6 +295,7 @@ class Run:
                 synthetic=self.config.synthetic,
                 analysis_crs=self.config.analysis_crs,
                 factors_version=prepared.factors.version,
+                date_basis=prepared.before.date_basis,
                 min_coverage=self.config.min_coverage,
                 sources=list(self.sources.values()),
                 estimates=results,
@@ -329,6 +345,7 @@ class Run:
                 model_id=artifact["model_id"],
                 manifest=manifest_path,
                 synthetic=self.config.synthetic,
+                date_basis=artifact["date_basis"],
             )
             rows.append(row)
 

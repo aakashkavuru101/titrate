@@ -66,7 +66,8 @@ def density(part, area_ha, factors):
                 row
                 for row in factors.factors
                 if row.species == component.species
-                and row.min_age_years <= component.age_years <= row.max_age_years
+                and row.min_age_years <= component.age_years
+                and (row.max_age_years is None or component.age_years <= row.max_age_years)
             ),
             None,
         )
@@ -162,9 +163,15 @@ def estimate(stand_uid, dates, before, after, min_coverage):
     )
 
 
-def calculate(before, after, factors: Factors, analysis_crs, min_coverage, *, trace_stage=None):
+def validate_period(before, after):
     if before.observed_at >= after.observed_at:
-        raise ValueError("before observation must predate the after observation")
+        raise ValueError("before date must predate the after date")
+    if before.date_basis != after.date_basis:
+        raise ValueError("observation and planning snapshot dates cannot be combined")
+
+
+def calculate(before, after, factors: Factors, analysis_crs, min_coverage, *, trace_stage=None):
+    validate_period(before, after)
     scope = trace_stage or nullcontext
     with scope("geospatial"):
         crs = metric_crs(analysis_crs)

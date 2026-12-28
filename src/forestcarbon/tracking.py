@@ -25,6 +25,7 @@ def benchmark_provenance(models, source_record):
                 [source_record(asset) for asset in model.sources]
             ),
             "factors_version": model.factors_version,
+            "date_basis": model.date_basis,
         }
         for model in models
     }
