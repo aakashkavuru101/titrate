@@ -58,7 +58,7 @@ The 80% and 10 m limits were set before the heights were read. The split at FY20
 
 ## Limits
 
-- The heights carry no biomass. The publisher does not say how each 5 m cell value was derived, and no height-to-carbon method has been chosen.
+- The heights carry no biomass. The publisher does not say how each 5 m cell value was derived, so the later [candidate height method](height-to-carbon.md) cannot be applied to them yet.
 - The index gives fiscal years only. Reference qualification needs actual measurement dates.
 - The older surveys were flown at least four years before the clearings. A comparison with FY2021 would combine growth and harvest.
 - Four covered leads had a median height below 10 m, two of them below 6 m in FY2012. A plantation harvest a few years later is unlikely in those two.
