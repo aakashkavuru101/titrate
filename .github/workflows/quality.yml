@@ -17,7 +17,8 @@ jobs:
         with:
           python-version: '3.12'
       - uses: astral-sh/setup-uv@v6
-      - run: uv sync --extra optical
+      - run: uv sync --extra optical --extra documents
+      - run: uv run --no-sync python -c 'import pdfplumber'
       - run: uv run --no-sync ruff check .
       - run: uv run --no-sync ruff format --check .
       - run: uv run --no-sync python -m pytest -q

@@ -120,6 +120,14 @@ def parser():
     stock.add_argument("--manifest", type=Path, required=True)
     stock.add_argument("--input-dir", type=Path, required=True)
     stock.add_argument("--output", type=Path, required=True)
+    document = commands.add_parser(
+        "document-evidence", help="Extract positioned native PDF text for local review."
+    )
+    document.add_argument("pdf", type=Path)
+    document.add_argument("--source", type=Path, required=True)
+    document.add_argument("--page", type=int, action="append", help="Limit to these 1-based pages")
+    document.add_argument("--vertical-page", type=int, action="append", default=[])
+    document.add_argument("--output", type=Path, required=True)
     return root
 
 
@@ -253,6 +261,19 @@ def main(argv=None):
             print(
                 run_workflow(
                     args.config, args.workspace, args.import_dir, code_commit=args.code_commit
+                )
+            )
+            return 0
+        if args.command == "document-evidence":
+            from .document_evidence import extract_document
+
+            print(
+                extract_document(
+                    args.pdf,
+                    args.source,
+                    args.output,
+                    pages=args.page,
+                    vertical_pages=args.vertical_page,
                 )
             )
             return 0

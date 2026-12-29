@@ -1,0 +1,12 @@
+{
+  "asset_id": "synthetic-layout",
+  "provider": "Titrate",
+  "version": "1",
+  "filename": "forestry-layout.pdf",
+  "lineage": "Original synthetic Japanese layout, drawing, and blank pages. The values are test inputs.",
+  "attribution": "Titrate",
+  "license_id": "CC0-1.0",
+  "rights": "synthetic",
+  "allowed_uses": ["document_review"],
+  "sha256": "1f848d6470ff30ce20a6db2fbfcbcd2f30762a155e11e7c04d6062626cb18561"
+}

@@ -90,3 +90,6 @@ B0 とローカルのバイオマスマップ 2 枚を比較できます。
 
 レビュー済みの参照ファイルは、[適格なペアを固定](specs/reference-qualification.ja.md)してから
 ベンチマークに適用できます。
+
+レビュー用の PDF 原文抽出については、[PDF 原文根拠の試行](specs/document-evidence.ja.md)を
+参照してください。

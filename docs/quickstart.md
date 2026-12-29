@@ -101,3 +101,6 @@ To record the reference gate or attach a B2 report to a paired benchmark, see th
 
 For a reviewed reference file, [freeze the eligible pairs](specs/reference-qualification.md)
 before applying them to a benchmark.
+
+For review-only native PDF extraction, see the
+[document evidence pilot](specs/document-evidence.md).
