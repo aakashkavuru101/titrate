@@ -22,7 +22,8 @@ uv run --no-sync python -m pytest -q
 Apple Silicon の macOS では、`uv venv --python 3.12`、`uv pip sync requirements-macos-arm64.txt`、
 `uv pip install --no-deps -e .` で検証済みの依存バージョンを再現できます。
 その場合は `.venv/bin/titrate` と `.venv/bin/python` を使います。必要なパッケージがキャッシュ済みなら
-pip コマンドに `--offline` を加えられます。複数 OS 対応の `uv.lock` はネットワーク接続環境での生成が必要です。
+pip コマンドに `--offline` を加えられます。
+`uv.lock` は Apple Silicon の macOS と Linux x86-64 に対応し、`uv sync --locked` で同じ依存関係をインストールできます。
 
 QGIS で `runs/demo/estimates.gpkg` を開きます。`estimates` レイヤーは林分の範囲、
 `common_support` は両時点の計算に使った共通有効範囲です。`stand-a` の 2 ha では

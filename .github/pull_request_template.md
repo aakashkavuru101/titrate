@@ -3,6 +3,11 @@
 <!-- Name the milestone and phase, and link the batches and tasks. -->
 <!-- マイルストーンとフェーズを記載し、バッチとタスクへのリンクを示してください。 -->
 
+## Phase summary and counts / フェーズ要約と件数
+
+<!-- State the number of batches and tasks, summarize the result, and list any downstream blockers. -->
+<!-- バッチ数とタスク数、成果の要約、後続作業の障害を記載してください。 -->
+
 ## Acceptance criteria and evidence / 受入条件と根拠
 
 <!-- For each criterion, give the source or rerun command, observed result, and limitations. -->

@@ -24,8 +24,8 @@ Apple Silicon macOS developers can reproduce the tested dependency set with
 `uv venv --python 3.12`, `uv pip sync requirements-macos-arm64.txt`, and
 `uv pip install --no-deps -e .`. Run the same commands using `.venv/bin/titrate`
 and `.venv/bin/python`. Add `--offline` to the pip commands if the required wheels
-are already in uv's cache. The platform dependency file pins versions. The cross-platform
-`uv.lock` still needs to be generated in a network-enabled environment.
+are already in uv's cache. The platform dependency file pins versions. The committed
+`uv.lock` covers Apple Silicon macOS and Linux x86-64. Install from it with `uv sync --locked`.
 
 Open `runs/demo/estimates.gpkg` in QGIS. The `estimates` layer shows the stand
 footprints. The `common_support` layer shows the geometry used for the two stock totals.
