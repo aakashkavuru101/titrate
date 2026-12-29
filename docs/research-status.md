@@ -4,12 +4,18 @@
 
 The [Tenryu B0 guide](tenryu-b0.md) describes the reproducible provisional pilot and reviewed-input workflow.
 
+The [Tenryu pilot and reference screening](tenryu-pilot.md) records the selected sample and remaining gates.
+
+The [audit integration record](specs/audit-integration.md) reports the replay of both on the merged code.
+
+See the [Tenryu sample audit](tenryu-sample-audit.md) for acquisition and source checks.
+
 The [candidate ledger](../configs/source-candidates.yml) records discovery leads. It grants no
 permission to use the assets. The Shizuoka portal lists the 2024 Tenryu CSV and its detailed
 codebook, both with a CC BY label. It describes the register and planning polygons as indirectly
 compiled planning information. The planning-map page gives Japan Plane Rectangular CS Zone VIII.
 Confirm the actual datum, row grain, volume basis and area rules from the downloads before
-constructing normalized snapshots. The source-file audit has not been rerun in this workspace.
+constructing normalized snapshots. The original files have now been checksum-verified and the join audited. Raw and normalized stand-level data remain local.
 [2024 register](https://opendata.pref.shizuoka.jp/dataset/11738.html) ·
 [2024 planning map](https://opendata.pref.shizuoka.jp/dataset/11739.html)
 
@@ -24,12 +30,12 @@ review before any source can qualify for the independent change benchmark.
 
 | Gate | Current evidence | Required next evidence |
 | --- | --- | --- |
-| Repository and environment | Local source, bilingual specs, CI workflow, synthetic tests, macOS ARM dependency pins. | Authenticated GitHub publication and phase PR. Run CI on Linux and verify plugins. |
-| Real B0 sample | Verified portal metadata, candidate URLs, normalized-input contract and aggregate register audit tool. | Approved original bytes, hashes, mapping to normalized records, join audit, and peer-reviewed coefficient table. |
-| Optical and comparator work | Product documentation, candidate sources, and synthetic tests for aligned NBR screening. | Pinned imagery and quality masks, comparable dates and support, B1/B2 runs. |
+| Repository and environment | Public GitHub repository, Linux CI on each phase PR, a cross-platform `uv.lock`, and macOS ARM dependency pins. | Confirm clean installs on the release platforms and plugin operation. |
+| Real B0 sample | Verified original checksums, CRS and join counts. Two-stand pilot selected on unchanged polygons. Provisional scenario under an assumed total-volume basis. | A forestry review of the volume basis, coefficient applicability and asset use, then the reviewed run. |
+| Optical and comparator work | Seasonal composites, B1 and B2 run on synthetic inputs. | Pinned real imagery and quality masks, comparable dates and support, real B1/B2 runs. |
 | Harvest-loss benchmark | Evaluation harness including a synthetic report. No qualified real pairs in the workspace. | Eligible independent pairs, frozen splits and thresholds, complete lineage review and matching prediction artifacts. |
 | Model and release | Package intended for experimental local use. | CPU training only after the reference gate, independent evaluation, practitioner workflow, and reviewed release rights. |
 
 The current implementation uses Setuptools because the offline cache contains its build backend.
-The fixture completes on cached macOS ARM dependencies. A cross-platform uv lock, real QGIS
-inspection, and installation on the release platforms remain to be verified.
+The fixture completes on cached macOS ARM dependencies. Real QGIS
+inspection and installation on the release platforms remain to be verified.

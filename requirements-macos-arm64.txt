@@ -24,6 +24,8 @@ click-plugins==1.1.1.2
     # via rasterio
 cligj==0.7.2
     # via rasterio
+et-xmlfile==2.0.0
+    # via openpyxl
 geopandas==1.2.1
     # via forestcarbon (pyproject.toml)
 h11==0.16.0
@@ -46,6 +48,8 @@ numpy==2.5.5
     #   pyogrio
     #   rasterio
     #   shapely
+openpyxl==3.1.5
+    # via forestcarbon (pyproject.toml)
 packaging==26.4
     # via
     #   geopandas
