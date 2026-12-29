@@ -14,10 +14,11 @@ from .baseline import metric_crs
 from .pipeline import file_hash, publish_file
 
 NODATA = -9999.0
+BANDS = ("nir", "swir2", "valid")
 
 
 def observation_period(dataset):
-    if dataset.descriptions != ("nir", "swir2", "valid"):
+    if dataset.descriptions != BANDS:
         raise ValueError("composites must provide exactly three bands named nir, swir2 and valid")
     tags = dataset.tags()
     start = date.fromisoformat(tags["observation_start"])
@@ -27,20 +28,36 @@ def observation_period(dataset):
     return start, end
 
 
-def nbr(dataset, window):
+def grid(dataset):
+    return dataset.crs, dataset.transform, dataset.shape
+
+
+def windows(dataset, *, size=512):
+    for row in range(0, dataset.height, size):
+        for column in range(0, dataset.width, size):
+            yield Window(
+                column, row, min(size, dataset.width - column), min(size, dataset.height - row)
+            )
+
+
+def reflectance(dataset, window):
     values = dataset.read(window=window, masked=True).astype("float64")
     nir, swir, quality = values.data
-    denominator = nir + swir
     valid = (
         (quality == 1)
         & ~np.ma.getmaskarray(values).any(axis=0)
         & np.isfinite(values.data).all(axis=0)
         & (nir >= 0)
         & (swir >= 0)
-        & (denominator > 0)
+        & ((nir + swir) > 0)
     )
+    return values.data[:2], valid
+
+
+def nbr(dataset, window):
+    (nir, swir), valid = reflectance(dataset, window)
     result = np.full(nir.shape, np.nan)
-    np.divide(nir - swir, denominator, where=valid, out=result)
+    np.divide(nir - swir, nir + swir, where=valid, out=result)
     return result
 
 
@@ -56,12 +73,7 @@ def screen(before_path, after_path, output, threshold):
         rasterio.open(after_path) as after,
         TemporaryDirectory(prefix=".titrate-", dir=output.parent) as staging,
     ):
-        if (
-            before.crs is None
-            or before.crs != after.crs
-            or before.transform != after.transform
-            or before.shape != after.shape
-        ):
+        if before.crs is None or grid(before) != grid(after):
             raise ValueError("optical composites must have the same CRS, grid and extent")
         metric_crs(before.crs)
         before_period, after_period = observation_period(before), observation_period(after)
@@ -81,24 +93,15 @@ def screen(before_path, after_path, output, threshold):
             transform=before.transform,
             nodata=NODATA,
         ) as destination:
-            for row in range(0, before.height, 512):
-                for column in range(0, before.width, 512):
-                    window = Window(
-                        column,
-                        row,
-                        min(512, before.width - column),
-                        min(512, before.height - row),
-                    )
-                    loss = nbr(before, window) - nbr(after, window)
-                    valid = np.isfinite(loss)
-                    destination.write(
-                        np.where(valid, loss, NODATA).astype("float32"), 1, window=window
-                    )
-                    destination.write(
-                        np.where(valid, loss >= threshold, NODATA).astype("float32"),
-                        2,
-                        window=window,
-                    )
+            for window in windows(before):
+                loss = nbr(before, window) - nbr(after, window)
+                valid = np.isfinite(loss)
+                destination.write(np.where(valid, loss, NODATA).astype("float32"), 1, window=window)
+                destination.write(
+                    np.where(valid, loss >= threshold, NODATA).astype("float32"),
+                    2,
+                    window=window,
+                )
             destination.set_band_description(1, "nbr_loss")
             destination.set_band_description(2, "candidate")
             destination.update_tags(
