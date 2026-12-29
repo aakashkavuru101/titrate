@@ -32,12 +32,14 @@ def grid(dataset):
     return dataset.crs, dataset.transform, dataset.shape
 
 
-def windows(dataset, *, size=512):
-    for row in range(0, dataset.height, size):
-        for column in range(0, dataset.width, size):
-            yield Window(
-                column, row, min(size, dataset.width - column), min(size, dataset.height - row)
-            )
+def windows(dataset, *, size=512, region=None):
+    if region is None:
+        region = Window(0, 0, dataset.width, dataset.height)
+    first_row, first_column = int(region.row_off), int(region.col_off)
+    row_end, column_end = first_row + int(region.height), first_column + int(region.width)
+    for row in range(first_row, row_end, size):
+        for column in range(first_column, column_end, size):
+            yield Window(column, row, min(size, column_end - column), min(size, row_end - row))
 
 
 def reflectance(dataset, window):

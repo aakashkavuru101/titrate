@@ -85,6 +85,14 @@ def parser():
     optical.add_argument("--after", type=Path, required=True)
     optical.add_argument("--threshold", type=float, required=True)
     optical.add_argument("--output", type=Path, required=True)
+    disturbance = commands.add_parser(
+        "estimate-disturbance", help="Run the optical disturbance carbon scenario."
+    )
+    disturbance.add_argument("--inventory", type=Path, required=True)
+    disturbance.add_argument("--candidate", type=Path, required=True)
+    disturbance.add_argument("--candidate-source", type=Path, required=True)
+    disturbance.add_argument("--remaining-fraction", type=float, required=True)
+    disturbance.add_argument("--output", type=Path, required=True)
     return root
 
 
@@ -133,10 +141,11 @@ def evaluate_command(args):
 def main(argv=None):
     args = parser().parse_args(argv)
     try:
-        if args.command in {"compose-optical", "screen-optical"}:
+        if args.command in {"compose-optical", "screen-optical", "estimate-disturbance"}:
             try:
                 from rasterio.errors import RasterioError
 
+                from .disturbance import estimate_disturbance
                 from .optical import screen
                 from .optical_composite import compose
             except ModuleNotFoundError as error:
@@ -154,6 +163,15 @@ def main(argv=None):
                         args.end,
                         args.min_observations,
                         args.output,
+                    )
+                elif args.command == "estimate-disturbance":
+                    result = estimate_disturbance(
+                        args.inventory,
+                        args.candidate,
+                        args.candidate_source,
+                        args.remaining_fraction,
+                        args.output,
+                        code_commit=args.code_commit,
                     )
                 else:
                     result = screen(args.before, args.after, args.output, args.threshold)

@@ -89,3 +89,6 @@ label or carbon estimate.
 
 To build the seasonal inputs locally from pinned, prepared observations, see the
 [seasonal optical composite procedure](specs/seasonal-optical.md).
+
+To calculate the conditional B1 carbon scenario from a candidate raster and a B0 estimate,
+see the [optical disturbance scenario](specs/disturbance-scenario.md).

@@ -300,7 +300,9 @@ class Run:
                 sources=list(self.sources.values()),
                 estimates=results,
             )
-            artifact = bundle.model_dump(mode="json", exclude={"sources"}, by_alias=True)
+            artifact = bundle.model_dump(
+                mode="json", exclude={"sources", "b1_parameters"}, by_alias=True
+            )
             artifact["sources"] = [source_record(asset) for asset in bundle.sources]
             write_json(target, artifact)
         return target
@@ -309,7 +311,9 @@ class Run:
         source = self.root / "estimate.json"
         with self.stage("export", output):
             bundle = EstimateBundle.model_validate_json(source.read_bytes())
-            artifact = bundle.model_dump(mode="json", exclude={"sources"}, by_alias=True)
+            artifact = bundle.model_dump(
+                mode="json", exclude={"sources", "b1_parameters"}, by_alias=True
+            )
             if bundle.run_id != self.run_id or bundle.sources != list(self.sources.values()):
                 raise ValueError("estimate artifact does not match the current run")
             if artifact["engine_sha256"] != self.engine_sha256:

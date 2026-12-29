@@ -176,6 +176,13 @@ class PreparedRun(Versioned):
 
 
 BASELINE_MODEL_ID = "B0-inventory-v1"
+DISTURBANCE_MODEL_ID = "B1-optical-v1"
+
+
+class DisturbanceParameters(Contract):
+    inventory_sha256: str = Field(pattern=r"^[0-9a-f]{64}$")
+    remaining_fraction: Fraction
+    code_commit: str | None = Field(default=None, pattern=r"^(?:[0-9a-f]{40}|[0-9a-f]{64})$")
 
 
 class EstimateBundle(Versioned):
@@ -190,3 +197,10 @@ class EstimateBundle(Versioned):
     min_coverage: Fraction
     sources: list[Source]
     estimates: list[Estimate]
+    b1_parameters: DisturbanceParameters | None = None
+
+    @model_validator(mode="after")
+    def require_disturbance_parameters(self):
+        if (self.model_id == DISTURBANCE_MODEL_ID) != (self.b1_parameters is not None):
+            raise ValueError("disturbance model and B1 parameters must be supplied together")
+        return self
