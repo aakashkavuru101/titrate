@@ -13,10 +13,11 @@ from pyproj.exceptions import ProjError
 from shapely.errors import ShapelyError
 
 from . import __version__
-from .contracts import BASELINE_MODEL_ID, EstimateBundle, Source
-from .evaluation import AnnualComparison, ReferenceSet, evaluate
+from .contracts import BASELINE_MODEL_ID, EstimateBundle
+from .evaluation import AnnualComparison, evaluate
 from .observability import Trace, code_commit, local_tracer
-from .pipeline import Run, canonical, file_hash, load_document, source_record, write_json
+from .pipeline import Run, canonical, file_hash, source_record, write_json
+from .reference_audit import ReferenceAudit, audit_references, load_pinned_reference
 from .register_audit import audit_register
 from .tracking import benchmark_provenance, log_benchmark
 
@@ -57,6 +58,13 @@ def parser():
     audit.add_argument("--encoding", required=True)
     audit.add_argument("--key", action="append", required=True)
     audit.add_argument("--field", action="append", default=[])
+    qualification = commands.add_parser(
+        "audit-references", help="Freeze the eligible benchmark pairs from documented review."
+    )
+    qualification.add_argument("--reference", type=Path, required=True)
+    qualification.add_argument("--reference-source", type=Path, required=True)
+    qualification.add_argument("--review", type=Path, required=True)
+    qualification.add_argument("--output", type=Path, required=True)
     benchmark = commands.add_parser(
         "evaluate", help="Compare estimates on qualified held-out pairs."
     )
@@ -68,6 +76,9 @@ def parser():
         help="Save a blocked report when independent paired references are unavailable.",
     )
     benchmark.add_argument("--reference-source", type=Path)
+    benchmark.add_argument(
+        "--reference-audit", type=Path, help="Filter pairs through a frozen review."
+    )
     benchmark.add_argument(
         "--annual-comparison",
         type=Path,
@@ -118,16 +129,15 @@ def evaluate_command(args):
     if (args.reference is None) != (args.reference_source is None):
         raise ValueError("--reference and --reference-source must be supplied together")
     if args.reference is not None:
-        asset = Source.model_validate(load_document(args.reference_source))
-        if asset.rights not in {"approved", "synthetic"} or "benchmark" not in asset.allowed_uses:
-            raise ValueError("reference is not approved for benchmark use")
-        reference_bytes = args.reference.read_bytes()
-        if hashlib.sha256(reference_bytes).hexdigest() != asset.sha256:
-            raise ValueError("reference checksum mismatch")
-        reference = ReferenceSet.model_validate_json(reference_bytes)
-        if reference.synthetic != (asset.rights == "synthetic"):
-            raise ValueError("reference manifest and data classification do not agree")
-        reference_sha256 = asset.sha256
+        reference, reference_sha256 = load_pinned_reference(args.reference, args.reference_source)
+    audit = None
+    approved_reference_ids = None
+    if args.reference_audit is not None:
+        if reference is None:
+            raise ValueError("--reference-audit requires a supplied reference")
+        audit_bytes = args.reference_audit.read_bytes()
+        audit = ReferenceAudit.model_validate_json(audit_bytes)
+        approved_reference_ids = audit.selection(reference, reference_sha256)
     models = []
     estimate_hashes = {}
     for path in args.estimate:
@@ -146,7 +156,16 @@ def evaluate_command(args):
             or annual.inventory_sha256 != estimate_hashes[BASELINE_MODEL_ID]
         ):
             raise ValueError("annual comparison must use the exact B0 bundle supplied first")
-    report = evaluate(reference, models, annual=annual)
+    report = evaluate(
+        reference, models, annual=annual, approved_reference_ids=approved_reference_ids
+    )
+    if audit is not None:
+        report["reference_audit"] = {
+            "sha256": hashlib.sha256(audit_bytes).hexdigest(),
+            "status": audit.status,
+            "task": audit.task,
+            "selected_pair_count": len(approved_reference_ids),
+        }
     if annual is not None:
         report["annual_comparison"]["sha256"] = hashlib.sha256(annual_bytes).hexdigest()
     report["reference_sha256"] = reference_sha256
@@ -237,6 +256,12 @@ def main(argv=None):
                 )
             )
             return 0
+        if args.command == "audit-references":
+            status = audit_references(
+                args.reference, args.reference_source, args.review, args.output
+            )
+            print(args.output)
+            return status
         if args.command == "evaluate":
             return evaluate_command(args)
         if args.command == "audit-register":

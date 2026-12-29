@@ -189,6 +189,7 @@ def evaluate(
     models: list[EstimateBundle],
     *,
     annual: AnnualComparison | None = None,
+    approved_reference_ids: set[str] | None = None,
 ):
     if not models:
         raise ValueError("at least one estimate bundle is required")
@@ -200,6 +201,11 @@ def evaluate(
         raise ValueError("annual and paired comparisons must have matching data class")
     reference_pairs = reference.pairs if reference is not None else []
     eligible, reference_exclusions = eligible_pairs(reference_pairs)
+    if approved_reference_ids is not None:
+        matched = [pair for pair in eligible if pair.reference_id in approved_reference_ids]
+        if len(eligible) != len(matched):
+            reference_exclusions["outside_reference_audit"] = len(eligible) - len(matched)
+        eligible = matched
     scores: dict[str, dict] = {}
     omissions: dict[str, dict] = {}
     for model in models:

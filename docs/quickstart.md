@@ -98,3 +98,6 @@ For matching historical observation years, the
 
 To record the reference gate or attach a B2 report to a paired benchmark, see the
 [benchmark readiness procedure](specs/benchmark-readiness.md).
+
+For a reviewed reference file, [freeze the eligible pairs](specs/reference-qualification.md)
+before applying them to a benchmark.
