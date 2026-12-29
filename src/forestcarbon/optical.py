@@ -9,6 +9,7 @@ import numpy as np
 import rasterio
 from rasterio.shutil import copy as copy_raster
 from rasterio.windows import Window
+from shapely import area, box, intersection
 
 from .baseline import metric_crs
 from .pipeline import file_hash, publish_file
@@ -40,6 +41,16 @@ def windows(dataset, *, size=512, region=None):
     for row in range(first_row, row_end, size):
         for column in range(first_column, column_end, size):
             yield Window(column, row, min(size, column_end - column), min(size, row_end - row))
+
+
+def cell_intersection_areas(dataset, window, support, valid):
+    """Measure valid north-up grid cells against support in the raster CRS."""
+    rows, cols = np.nonzero(valid)
+    transform = dataset.window_transform(window)
+    left = transform.c + cols * transform.a
+    top = transform.f + rows * transform.e
+    cells = box(left, top + transform.e, left + transform.a, top)
+    return area(intersection(cells, support))
 
 
 def reflectance(dataset, window):
