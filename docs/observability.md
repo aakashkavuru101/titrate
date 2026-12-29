@@ -83,3 +83,5 @@ after installation, use:
 ```sh
 uv run --no-sync python -m pytest -q tests/test_observability.py tests/test_tracking.py
 ```
+
+The [local baseline workflow specification](specs/local-workflow.md) defines the first LangGraph integration and its synthetic-only verification.

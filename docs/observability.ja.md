@@ -76,3 +76,5 @@ GitHub の `local-observability` ジョブで実際の SDK を確認します。
 ```sh
 uv run --no-sync python -m pytest -q tests/test_observability.py tests/test_tracking.py
 ```
+
+最初の LangGraph 統合と合成データ限定の検証は、[ローカルワークフローの仕様](specs/local-workflow.ja.md)に定めます。
