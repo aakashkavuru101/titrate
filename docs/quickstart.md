@@ -86,3 +86,6 @@ Both input checksums and the explicit threshold are in the output metadata. Choo
 and seasonal comparison in a benchmark protocol. The current command starts from prepared
 rasters and does not obtain imagery, create a cloud mask, or turn a candidate into a harvest
 label or carbon estimate.
+
+To build the seasonal inputs locally from pinned, prepared observations, see the
+[seasonal optical composite procedure](specs/seasonal-optical.md).

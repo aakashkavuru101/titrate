@@ -4,6 +4,7 @@ import argparse
 import csv
 import hashlib
 import sys
+from datetime import date
 from pathlib import Path
 
 import httpx
@@ -70,6 +71,15 @@ def parser():
     )
     benchmark.add_argument("--output", type=Path, required=True)
     benchmark.add_argument("--mlflow-dir", type=Path, help="Opt in to local SQLite MLflow tracking")
+    composite = commands.add_parser(
+        "compose-optical", help="Composite verified local observations."
+    )
+    composite.add_argument("--manifest", type=Path, required=True)
+    composite.add_argument("--input-dir", type=Path, required=True)
+    composite.add_argument("--start", type=date.fromisoformat, required=True)
+    composite.add_argument("--end", type=date.fromisoformat, required=True)
+    composite.add_argument("--min-observations", type=int, required=True)
+    composite.add_argument("--output", type=Path, required=True)
     optical = commands.add_parser("screen-optical", help="Screen prepared composites for NBR loss.")
     optical.add_argument("--before", type=Path, required=True)
     optical.add_argument("--after", type=Path, required=True)
@@ -123,16 +133,33 @@ def evaluate_command(args):
 def main(argv=None):
     args = parser().parse_args(argv)
     try:
-        if args.command == "screen-optical":
+        if args.command in {"compose-optical", "screen-optical"}:
             try:
+                from rasterio.errors import RasterioError
+
                 from .optical import screen
+                from .optical_composite import compose
             except ModuleNotFoundError as error:
                 if error.name not in {"numpy", "rasterio"}:
                     raise
                 raise ValueError(
-                    "install Titrate with the optical extra to screen imagery"
+                    "install Titrate with the optical extra to process imagery"
                 ) from error
-            print(screen(args.before, args.after, args.output, args.threshold))
+            try:
+                if args.command == "compose-optical":
+                    result = compose(
+                        args.manifest,
+                        args.input_dir,
+                        args.start,
+                        args.end,
+                        args.min_observations,
+                        args.output,
+                    )
+                else:
+                    result = screen(args.before, args.after, args.output, args.threshold)
+            except RasterioError as error:
+                raise ValueError(str(error)) from error
+            print(result)
             return 0
         if args.command == "workflow":
             from .workflow import run_workflow
