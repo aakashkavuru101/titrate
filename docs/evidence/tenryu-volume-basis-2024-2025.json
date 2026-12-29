@@ -1,0 +1,33 @@
+{
+  "register_sha256": {
+    "register-2024.csv": "d48fe4ff3c70917c69abf56c70b73bacd3a400be683472021a864b82bbf06223",
+    "register-2025.xlsx": "d9c70a3038a7950308a1ef482401be61a9d1f44330b7276f91d4388847fdd0a0"
+  },
+  "schema_version": 1,
+  "scope": "single-layer sugi and hinoki plantation records",
+  "tolerance_m3": 1,
+  "years": {
+    "2024": {
+      "distinguishing": 168366,
+      "distinguishing_match_per_hectare": 0,
+      "distinguishing_match_total": 168366,
+      "match_per_hectare": 659,
+      "match_total": 169069,
+      "not_testable": 253,
+      "plantation_records": 169322,
+      "tested": 169069
+    },
+    "2025": {
+      "distinguishing": 168208,
+      "distinguishing_match_per_hectare": 0,
+      "distinguishing_match_total": 168208,
+      "match_per_hectare": 665,
+      "match_total": 168915,
+      "not_testable": 252,
+      "plantation_records": 169167,
+      "tested": 168915
+    }
+  },
+  "yield_table_sha256": "a0e473fd36f2726a70974dc257c2eecb914c7fc69b2b596f26650ee9c8f739a8",
+  "yield_table_url": "https://www.pref.shizuoka.jp/_res/projects/default_project/_page_/001/058/941/shizuokamaster.pdf"
+}

@@ -110,8 +110,11 @@ class Run:
                 raise ValueError(f"baseline use has not been authorized for {asset_id}")
             self.sources[asset_id] = asset
 
+        unidentified = {"workspace", "source_manifest"}
+        if self.config.review_status is None:
+            unidentified.add("review_status")
         self.identity = [
-            self.config.model_dump(mode="json", exclude={"workspace", "source_manifest"}),
+            self.config.model_dump(mode="json", exclude=unidentified),
             [source_record(asset) for asset in self.sources.values()],
         ]
         self.run_id = hashlib.sha256(canonical(self.identity)).hexdigest()
@@ -296,6 +299,7 @@ class Run:
                 analysis_crs=self.config.analysis_crs,
                 factors_version=prepared.factors.version,
                 date_basis=prepared.before.date_basis,
+                review_status=self.config.review_status,
                 min_coverage=self.config.min_coverage,
                 sources=list(self.sources.values()),
                 estimates=results,
@@ -350,6 +354,7 @@ class Run:
                 manifest=manifest_path,
                 synthetic=self.config.synthetic,
                 date_basis=artifact["date_basis"],
+                review_status=artifact["review_status"],
             )
             rows.append(row)
 

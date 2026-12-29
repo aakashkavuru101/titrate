@@ -9,6 +9,7 @@ Nonnegative = Annotated[float, Field(ge=0, allow_inf_nan=False)]
 Fraction = Annotated[float, Field(ge=0, le=1, allow_inf_nan=False)]
 DateBasis = Literal["observation", "planning_snapshot"]
 VolumeBasis = Literal["m3_total", "m3_per_ha"]
+ReviewStatus = Literal["approved", "source_assumption"]
 
 
 class Contract(BaseModel):
@@ -80,6 +81,7 @@ class RunConfig(Versioned):
     synthetic: bool
     min_coverage: Fraction = 0
     workspace: str
+    review_status: ReviewStatus | None = None
 
     @model_validator(mode="after")
     def distinct_inputs(self):
@@ -194,6 +196,7 @@ class EstimateBundle(Versioned):
     analysis_crs: str
     factors_version: str
     date_basis: DateBasis = "observation"
+    review_status: ReviewStatus | None = None
     min_coverage: Fraction
     sources: list[Source]
     estimates: list[Estimate]
