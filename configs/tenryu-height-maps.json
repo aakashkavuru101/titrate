@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "title": "静岡県樹高分布図（西部）",
+  "publisher": "静岡県森林計画課",
+  "license": "CC BY",
+  "accessed": "2026-12-29",
+  "sheets": [
+    {
+      "sheet": "西部_1",
+      "page": "https://opendata.pref.shizuoka.jp/dataset/fuji-81.html",
+      "sha256": "bb9bdf10e5c4913002a7c6672db7422b2e5da0e5f184c6984cb3780d740ec2c8"
+    },
+    {
+      "sheet": "西部_2",
+      "page": "https://opendata.pref.shizuoka.jp/dataset/fuji-82.html",
+      "sha256": "f17e8c0dae201986ba99e02e1cfe7651ac3009719b5d1ac96cd955ebaf49b8b6"
+    },
+    {
+      "sheet": "西部_3",
+      "page": "https://opendata.pref.shizuoka.jp/dataset/fuji-83.html",
+      "sha256": "844cb6c9e16ba4243bd7bda9b464ccf7752a709d3d19930501e218f3ebfc0c54"
+    }
+  ]
+}
