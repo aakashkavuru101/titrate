@@ -3,3 +3,4 @@ include requirements-macos-arm64.txt
 recursive-include configs *.yml *.json
 recursive-include docs *.md
 recursive-include fixtures/synthetic *.json
+recursive-include fixtures/documents *.pdf *.json

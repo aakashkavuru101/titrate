@@ -38,9 +38,9 @@ class Source(Contract):
     attribution: str = Field(min_length=1)
     license_id: str = Field(min_length=1)
     rights: Literal["synthetic", "approved", "unverified", "blocked"]
-    allowed_uses: set[Literal["baseline", "benchmark", "training", "redistribution"]] = Field(
-        default_factory=set
-    )
+    allowed_uses: set[
+        Literal["baseline", "benchmark", "training", "redistribution", "document_review"]
+    ] = Field(default_factory=set)
     rights_evidence: str | None = None
     sha256: str = Field(pattern=r"^[0-9a-f]{64}$")
 
