@@ -81,3 +81,6 @@ GeoPackage の再出力は新しいファイル名を指定します。
 
 候補ラスターと B0 推定から条件付きの B1 炭素シナリオを計算するには、
 [光学かく乱シナリオ](specs/disturbance-scenario.ja.md)を参照してください。
+
+過去の観測年が一致する場合は、[年次炭素蓄積量の比較](specs/annual-stock-comparator.ja.md)で
+B0 とローカルのバイオマスマップ 2 枚を比較できます。

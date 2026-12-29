@@ -92,3 +92,6 @@ To build the seasonal inputs locally from pinned, prepared observations, see the
 
 To calculate the conditional B1 carbon scenario from a candidate raster and a B0 estimate,
 see the [optical disturbance scenario](specs/disturbance-scenario.md).
+
+For matching historical observation years, the
+[annual stock comparator](specs/annual-stock-comparator.md) compares B0 with two local biomass maps.

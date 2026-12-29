@@ -93,6 +93,11 @@ def parser():
     disturbance.add_argument("--candidate-source", type=Path, required=True)
     disturbance.add_argument("--remaining-fraction", type=float, required=True)
     disturbance.add_argument("--output", type=Path, required=True)
+    stock = commands.add_parser("compare-stock", help="Compare B0 with two annual biomass maps.")
+    stock.add_argument("--inventory", type=Path, required=True)
+    stock.add_argument("--manifest", type=Path, required=True)
+    stock.add_argument("--input-dir", type=Path, required=True)
+    stock.add_argument("--output", type=Path, required=True)
     return root
 
 
@@ -141,13 +146,19 @@ def evaluate_command(args):
 def main(argv=None):
     args = parser().parse_args(argv)
     try:
-        if args.command in {"compose-optical", "screen-optical", "estimate-disturbance"}:
+        if args.command in {
+            "compose-optical",
+            "screen-optical",
+            "estimate-disturbance",
+            "compare-stock",
+        }:
             try:
                 from rasterio.errors import RasterioError
 
                 from .disturbance import estimate_disturbance
                 from .optical import screen
                 from .optical_composite import compose
+                from .stock_comparator import compare_stock
             except ModuleNotFoundError as error:
                 if error.name not in {"numpy", "rasterio"}:
                     raise
@@ -155,6 +166,16 @@ def main(argv=None):
                     "install Titrate with the optical extra to process imagery"
                 ) from error
             try:
+                if args.command == "compare-stock":
+                    status = compare_stock(
+                        args.inventory,
+                        args.manifest,
+                        args.input_dir,
+                        args.output,
+                        code_commit=args.code_commit,
+                    )
+                    print(args.output)
+                    return status
                 if args.command == "compose-optical":
                     result = compose(
                         args.manifest,

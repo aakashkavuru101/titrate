@@ -8,7 +8,6 @@ import numpy as np
 import rasterio
 from rasterio.errors import WindowError
 from rasterio.features import geometry_window
-from shapely import area, box, intersection
 from shapely.geometry import shape
 
 from . import __version__
@@ -21,7 +20,7 @@ from .contracts import (
     EstimateBundle,
     Source,
 )
-from .optical import windows
+from .optical import cell_intersection_areas, windows
 from .pipeline import canonical, engine_hash, file_hash, load_document, source_record, write_json
 
 
@@ -54,15 +53,11 @@ def covered_areas(dataset, support):
     candidate_areas = []
     for window in windows(dataset, region=bounds):
         raster = dataset.read(2, window=window, masked=True)
-        rows, cols = np.nonzero(~np.ma.getmaskarray(raster))
-        values = raster.data[rows, cols]
+        valid = ~np.ma.getmaskarray(raster)
+        values = raster.data[valid]
         if not np.isin(values, (0, 1)).all():
             raise ValueError("unmasked candidate values must be zero or one")
-        transform = dataset.window_transform(window)
-        left = transform.c + cols * transform.a
-        top = transform.f + rows * transform.e
-        cells = box(left, top + transform.e, left + transform.a, top)
-        areas = area(intersection(cells, support))
+        areas = cell_intersection_areas(dataset, window, support, valid)
         valid_areas.append(float(areas.sum()))
         candidate_areas.append(float(areas[values == 1].sum()))
     return fsum(valid_areas), fsum(candidate_areas)
