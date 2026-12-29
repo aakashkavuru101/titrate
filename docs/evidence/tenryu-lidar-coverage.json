@@ -1,0 +1,59 @@
+{
+  "comparison_stands": {
+    "covered": 56,
+    "covered_by_survey_year": {
+      "2006": 13,
+      "2009": 33,
+      "2012": 10
+    },
+    "median_height_m": 23.3,
+    "stands": 69,
+    "stands_at_least_10_m": 53
+  },
+  "forest_measured_then_cleared_before_fy2021": {
+    "area_ha": 13.6,
+    "stands": 15
+  },
+  "leads_sha256": "00ea82fff9be9d99c1cdd084d772b1a911b35c9c1150b3aee80c6db2ac447cf7",
+  "min_valid_share": 0.8,
+  "other_leads": {
+    "covered": 26,
+    "covered_by_survey_year": {
+      "2006": 9,
+      "2009": 12,
+      "2012": 5
+    },
+    "median_height_m": 20.9,
+    "stands": 34,
+    "stands_at_least_10_m": 20
+  },
+  "schema_version": 1,
+  "source_sha256": {
+    "西部_1": "bb9bdf10e5c4913002a7c6672db7422b2e5da0e5f184c6984cb3780d740ec2c8",
+    "西部_2": "f17e8c0dae201986ba99e02e1cfe7651ac3009719b5d1ac96cd955ebaf49b8b6",
+    "西部_3": "844cb6c9e16ba4243bd7bda9b464ccf7752a709d3d19930501e218f3ebfc0c54"
+  },
+  "status": "coverage_only",
+  "supported_covered_area_ha": 30.7,
+  "supported_covered_by_drop_year": {
+    "2018": 3,
+    "2019": 7,
+    "2020": 7,
+    "2021": 2,
+    "2022": 6,
+    "2023": 3,
+    "2024": 1
+  },
+  "supported_leads": {
+    "covered": 29,
+    "covered_by_survey_year": {
+      "2006": 4,
+      "2009": 20,
+      "2012": 5
+    },
+    "median_height_m": 21.0,
+    "stands": 35,
+    "stands_at_least_10_m": 25
+  },
+  "surveyed_before_last_forest_year": 29
+}
