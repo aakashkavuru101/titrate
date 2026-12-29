@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "equation_id": "kodani-awaya-2013-eq20",
+  "status": "candidate",
+  "species": ["sugi", "hinoki"],
+  "statistic": "first_return_mean_with_ground",
+  "slope_m3_ha_per_m": 28.5,
+  "fit_rmse_m3_ha": 105.7,
+  "plots": 24,
+  "max_mean_height_m": 25,
+  "citation": "Kodani and Awaya (2013), Journal of the Japan Society of Photogrammetry and Remote Sensing 52(2), 44-55, equation 20, Table 4: https://www.jstage.jst.go.jp/article/jsprs/52/2/52_44/_pdf#page=7",
+  "slope_checks": [
+    {"study": "Takejima et al. (2006), Gifu, hinoki plantations", "slope_m3_ha_per_m": 27.0, "intercept_m3_ha": 0, "plots": 21},
+    {"study": "Tsuzuki et al. (2008), Ehime, sugi and hinoki plantations with pine and broadleaf forest", "slope_m3_ha_per_m": 31.9, "intercept_m3_ha": 0, "plots": 219},
+    {"study": "Imai et al. (2008), Aomori, Gifu and Tokyo, sugi and hinoki plantations", "slope_m3_ha_per_m": 36.0, "intercept_m3_ha": -18.8, "plots": 19}
+  ],
+  "slope_checks_citation": "Kodani and Awaya (2013), Table 6: https://www.jstage.jst.go.jp/article/jsprs/52/2/52_44/_pdf#page=9"
+}
