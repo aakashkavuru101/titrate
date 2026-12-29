@@ -1,4 +1,4 @@
-"""Run a provisional Tenryu B0 scenario or prepare a reviewed local handoff."""
+"""Run a provisional Tenryu B0 scenario or prepare a reviewed or source-backed handoff."""
 
 import argparse
 import hashlib
@@ -55,7 +55,7 @@ COEFFICIENT_SOURCE = (
 
 
 class Review(Versioned):
-    status: Literal["pending", "approved"]
+    status: Literal["pending", "source_assumption", "approved"]
     candidate_sha256: Digest
     factors_sha256: Digest
     volume_basis: VolumeBasis | None = None
@@ -69,24 +69,29 @@ class Review(Versioned):
     )
     coefficient_license_id: Note | None = None
     rights_evidence: Note | None = None
+    open_questions: list[Note] = Field(default_factory=list)
 
     @model_validator(mode="after")
-    def approval_requires_evidence(self):
-        if self.status == "approved":
-            names = (
+    def decision_requires_evidence(self):
+        if self.status != "pending":
+            names = [
                 "volume_basis",
-                "reviewer",
-                "reviewed_at",
                 "volume_evidence",
                 "coefficient_evidence",
                 "coefficient_source_page",
                 "coefficient_attribution",
                 "coefficient_license_id",
                 "rights_evidence",
-            )
+            ]
+            if self.status == "approved":
+                names += ["reviewer", "reviewed_at"]
+            elif self.reviewer or self.reviewed_at or not self.open_questions:
+                raise ValueError(
+                    "a source assumption lists its open questions and names no reviewer"
+                )
             missing = [name for name in names if getattr(self, name) is None]
             if missing:
-                raise ValueError(f"approved review is missing {', '.join(missing)}")
+                raise ValueError(f"{self.status} record is missing {', '.join(missing)}")
             url = urlsplit(self.coefficient_source_page)
             if url.scheme != "https" or not url.hostname or url.username or url.password:
                 raise ValueError("coefficient source must be an HTTPS URL without credentials")
@@ -145,7 +150,7 @@ def review_template(candidate, factors):
         status="pending",
         candidate_sha256=file_hash(candidate),
         factors_sha256=file_hash(factors),
-    ).model_dump(mode="json")
+    ).model_dump(mode="json", exclude={"open_questions"})
 
 
 def make_snapshot(candidate, factors, position, basis):
@@ -199,14 +204,19 @@ def read_pinned_inputs(candidate_path, factors_path, review):
 def prepare_handoff(candidate_path, factors_path, review_path, output):
     review_bytes = review_path.read_bytes()
     review = Review.model_validate_json(review_bytes)
-    if review.status != "approved":
+    if review.status == "pending":
         raise ValueError("pending review blocks reviewed Tenryu B0 inputs")
     candidate, factors, factor_bytes = read_pinned_inputs(candidate_path, factors_path, review)
     snapshots = [
         make_snapshot(candidate, factors, index, review.volume_basis) for index in range(2)
     ]
     review_hash = hashlib.sha256(review_bytes).hexdigest()
-    review_reference = f"Local Tenryu review SHA-256 {review_hash}"
+    label = (
+        "Local Tenryu review"
+        if review.status == "approved"
+        else "Tenryu source-backed assumption, forestry review open,"
+    )
+    review_reference = f"{label} SHA-256 {review_hash}"
     source_digests = ", ".join(
         f"{key}={value}" for key, value in sorted(candidate.source_sha256.items())
     )
@@ -279,6 +289,7 @@ def prepare_handoff(candidate_path, factors_path, review_path, output):
         synthetic=False,
         min_coverage=1,
         workspace="work",
+        review_status=review.status,
     )
     config_path = output / "run.json"
     write_json(config_path, config.model_dump(mode="json"))

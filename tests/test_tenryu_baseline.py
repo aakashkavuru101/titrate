@@ -9,12 +9,14 @@ from shapely.geometry import box, mapping
 from forestcarbon.pipeline import Run, file_hash
 from forestcarbon.tenryu_baseline import (
     PILOT_ASSETS,
+    Review,
     prepare_handoff,
     review_template,
     run_scenario,
 )
 
 FACTORS = Path(__file__).resolve().parents[1] / "configs/factors/moe-table3-candidate.json"
+ASSUMPTION = FACTORS.parents[1] / "assumptions/tenryu-b0-source-assumption.json"
 
 
 def pilot_fixture(path):
@@ -93,6 +95,41 @@ class TenryuBaselineTest(unittest.TestCase):
             exported = gpd.read_file(target, layer="estimates")
             self.assertEqual(set(exported["date_basis"]), {"planning_snapshot"})
             self.assertEqual(set(exported["event_class"]), {"unknown"})
+
+    def test_source_assumption_runs_and_stays_labelled(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            candidate, review, output = root / "pilot.json", root / "review.json", root / "handoff"
+            pilot_fixture(candidate)
+            decisions = json.loads(ASSUMPTION.read_text()) | {
+                "candidate_sha256": file_hash(candidate)
+            }
+            review.write_text(json.dumps(decisions))
+            run = Run(prepare_handoff(candidate, FACTORS, review, output))
+            run.fetch(output)
+            run.prepare()
+            bundle = json.loads(run.estimate().read_text())
+            self.assertEqual(bundle["review_status"], "source_assumption")
+            self.assertAlmostEqual(bundle["estimates"][0]["delta_tC"], -1.29642)
+            for source in bundle["sources"]:
+                self.assertIn("forestry review open", source["rights_evidence"])
+            target = output / "estimates.gpkg"
+            run.export(target)
+            exported = gpd.read_file(target, layer="estimates")
+            self.assertEqual(set(exported["review_status"]), {"source_assumption"})
+
+    def test_source_assumption_cannot_pass_as_a_review(self):
+        record = json.loads(ASSUMPTION.read_text())
+        Review.model_validate(record)
+        for change in (
+            {"reviewer": "Someone"},
+            {"reviewed_at": "2026-12-29"},
+            {"open_questions": []},
+            {"volume_evidence": None},
+            {"status": "approved"},
+        ):
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                Review.model_validate(record | change)
 
     def test_review_cannot_authorize_changed_candidate(self):
         with tempfile.TemporaryDirectory() as directory:

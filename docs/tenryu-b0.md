@@ -6,13 +6,17 @@ The 2024 and 2025 Tenryu inputs represent planning snapshots. The pilot compares
 mapped polygons. The engine labels their dates `planning_snapshot` in JSON and GeoPackage.
 The source manifests store a snapshot date and leave physical acquisition dates empty.
 
+## Working assumption
+
+The forestry review stays open. Until it closes, the project uses a [source-backed assumption](specs/b0-source-assumption.md): register volume is the record total in m³, and the ministry coefficients apply to it. Outputs carry `review_status: source_assumption`. **The year-to-year difference is yield-table growth, so it is not an observed change.**
+
 ## What the sources establish
 
 | Question | Evidence |
 | --- | --- |
-| Is `材積` a total or a density? | Shizuoka’s 2021 planning-map attribute definition describes forest-register volumes in m³ summed over constituent rows. That supports a total-volume interpretation. The codebook supplied with the 2024 and 2025 releases lists `材積` but gives no explicit definition of its volume convention. [Shizuoka attribute definition](https://opendata.pref.shizuoka.jp/dataset/8836/resource/63999/%E6%A3%AE%E6%9E%97%E8%A8%88%E7%94%BB%E5%9B%B320210331_%E5%B1%9E%E6%80%A7%E5%AE%9A%E7%BE%A9%E6%9B%B8.pdf#page=1) |
+| Is `材積` a total or a density? | Shizuoka’s 2021 planning-map attribute definition describes forest-register volumes in m³ summed over constituent rows. That supports a total-volume interpretation. The codebook supplied with the 2024 and 2025 releases lists `材積` but gives no explicit definition of its volume convention. The published registers settle the unit: volume equals reported area times the yield-table volume per hectare. [Volume check](specs/b0-source-assumption.md#volume-check) · [Shizuoka attribute definition](https://opendata.pref.shizuoka.jp/dataset/8836/resource/63999/%E6%A3%AE%E6%9E%97%E8%A8%88%E7%94%BB%E5%9B%B320210331_%E5%B1%9E%E6%80%A7%E5%AE%9A%E7%BE%A9%E6%9B%B8.pdf#page=1) |
 | What do the factors convert? | The environment ministry’s table gives dry biomass per cubic metre and species/age-specific above-ground expansion. It describes the volume convention as `気乾材積`. The national method independently corroborates the numerical values and age groups. Titrate uses only the above-ground terms. [MOE manual, table 3](https://policies.env.go.jp/earth/ghg-santeikohyo/files/manual/99_appendix_forest_carbon_changes.pdf#page=16) · [National methodology](https://www.env.go.jp/content/000398404.pdf#page=14) |
-| What can a year-to-year difference show? | Shizuoka describes annual updates and indirect inventory methods. A difference can reflect revised planning values. Event attribution requires separate evidence. [Prefectural use notes](https://fcloud.pref.shizuoka.jp/info/Ryuuiten.html) |
+| What can a year-to-year difference show? | Shizuoka describes annual updates and indirect inventory methods. Sugi and hinoki plantation volumes follow a yield table, so a stand with unchanged area gains one modelled year of growth. A difference can also reflect revised planning values. Event attribution requires separate evidence. [Prefectural use notes](https://fcloud.pref.shizuoka.jp/info/Ryuuiten.html) |
 
 The reviewer needs to confirm for the exact 2024 and 2025 exports whether `材積` is total
 standing stem volume per record, what reference condition and bark convention it uses, and

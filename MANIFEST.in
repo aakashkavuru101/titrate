@@ -1,7 +1,7 @@
 include README.ja.md
 include requirements-macos-arm64.txt
 recursive-include configs *.yml *.json
-include scripts/stage-tenryu-sample.sh scripts/audit-tenryu-sample.py
+include scripts/*.sh scripts/*.py
 recursive-include docs *.md
 recursive-include docs/evidence *.json
 recursive-include fixtures/synthetic *.json
