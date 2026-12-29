@@ -63,6 +63,38 @@ class TrackingTest(unittest.TestCase):
             client.log_artifact.assert_called_once_with("run-one", str(report_path))
             client.set_terminated.assert_called_once_with("run-one", status="FINISHED")
 
+    def test_tracks_blocked_benchmark_without_inventing_reference_or_coverage(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory).resolve()
+            report_path = root / "blocked.json"
+            report = report_fixture(report_path)
+            report.update(
+                reference_sha256=None,
+                status="blocked_reference_unavailable",
+                reference_pair_count=0,
+                eligible_test_pair_count=0,
+                common_pair_count=0,
+                common_group_count=0,
+            )
+            report["models"]["baseline"].update(coverage=None, delta_tC=None)
+            report_path.write_text(json.dumps(report))
+            client = Mock()
+            client.get_experiment_by_name.return_value = None
+            client.create_experiment.return_value = "1"
+            client.create_run.return_value.info.run_id = "run-blocked"
+            client.create_run.return_value.info.artifact_uri = (
+                root / "artifacts/run-blocked/artifacts"
+            ).as_uri()
+            with patch("forestcarbon.tracking.local_client", return_value=client):
+                self.assertEqual(
+                    log_benchmark(root, report, report_path, file_hash(report_path)), "run-blocked"
+                )
+            tags = client.create_run.call_args.kwargs["tags"]
+            self.assertNotIn("titrate.reference_sha256", tags)
+            self.assertEqual(tags["titrate.scientific_status"], "blocked_reference_unavailable")
+            self.assertEqual(client.log_metric.call_count, 4)
+            client.log_artifact.assert_called_once_with("run-blocked", str(report_path))
+
     def test_rejects_existing_remote_artifact_destination(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)

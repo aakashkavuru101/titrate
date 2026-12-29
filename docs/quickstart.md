@@ -95,3 +95,6 @@ see the [optical disturbance scenario](specs/disturbance-scenario.md).
 
 For matching historical observation years, the
 [annual stock comparator](specs/annual-stock-comparator.md) compares B0 with two local biomass maps.
+
+To record the reference gate or attach a B2 report to a paired benchmark, see the
+[benchmark readiness procedure](specs/benchmark-readiness.md).
