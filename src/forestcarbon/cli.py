@@ -116,6 +116,11 @@ def parser():
     disturbance.add_argument("--candidate", type=Path, required=True)
     disturbance.add_argument("--candidate-source", type=Path, required=True)
     disturbance.add_argument("--remaining-fraction", type=float, required=True)
+    disturbance.add_argument(
+        "--allow-planning-dates",
+        action="store_true",
+        help="Use register snapshot dates for a scenario. The result cannot be scored.",
+    )
     disturbance.add_argument("--output", type=Path, required=True)
     stock = commands.add_parser("compare-stock", help="Compare B0 with two annual biomass maps.")
     stock.add_argument("--inventory", type=Path, required=True)
@@ -249,6 +254,7 @@ def main(argv=None):
                         args.candidate_source,
                         args.remaining_fraction,
                         args.output,
+                        allow_planning_dates=args.allow_planning_dates,
                         code_commit=args.code_commit,
                     )
                 else:

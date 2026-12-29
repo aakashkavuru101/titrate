@@ -1,0 +1,106 @@
+{
+  "schema_version": 1,
+  "publisher": "静岡県森林計画課",
+  "license": "CC BY",
+  "accessed": "2026-12-30",
+  "files": [
+    {
+      "year": 2017,
+      "kind": "register",
+      "file": "register-2017.zip",
+      "url": "https://opendata.pref.shizuoka.jp/dataset/fuji-84/resource/32304/%E6%A3%AE%E6%9E%97%E7%B0%BF20170331.zip",
+      "sha256": "d0c7d75c2cbe46666b4bf4647d7f71104a73652419a3668ac26ee44ab5d8c7f0"
+    },
+    {
+      "year": 2017,
+      "kind": "plan",
+      "file": "plan-2017.zip",
+      "url": "https://opendata.pref.shizuoka.jp/dataset/fuji-88/resource/32313/%E5%A4%A9%E7%AB%9C%E6%A3%AE%E6%9E%97%E8%A8%88%E7%94%BB%E5%8C%BA20170331.zip",
+      "sha256": "820182b350f3d90d11e934c72e4addcbefd66c935e7ed24d0d216ec3e3bdec86"
+    },
+    {
+      "year": 2018,
+      "kind": "register",
+      "file": "register-2018.zip",
+      "url": "https://opendata.pref.shizuoka.jp/dataset/fuji-29/resource/32181/%E6%A3%AE%E6%9E%97%E7%B0%BF20180331.zip",
+      "sha256": "9a7e8ff905c386fa5de7dd9cafe219aae82b70a883c49e711bba28f343ca4616"
+    },
+    {
+      "year": 2018,
+      "kind": "plan",
+      "file": "plan-2018.zip",
+      "url": "https://opendata.pref.shizuoka.jp/dataset/fuji-25/resource/32172/%E5%A4%A9%E7%AB%9C%E6%A3%AE%E6%9E%97%E8%A8%88%E7%94%BB%E5%8C%BA20180331.zip",
+      "sha256": "d4bec20622621a103bd0b87d66c92c1457152d7547176aa4283c616f06d8282c"
+    },
+    {
+      "year": 2019,
+      "kind": "register",
+      "file": "register-2019.zip",
+      "url": "https://opendata.pref.shizuoka.jp/dataset/7786/resource/40806/%E6%A3%AE%E6%9E%97%E7%B0%BF20190331.zip",
+      "sha256": "8b727ccdbbf3f5c85ff825d1e96c9e5c449b57bd43f4901401b1cc30ff5000ae"
+    },
+    {
+      "year": 2019,
+      "kind": "plan",
+      "file": "plan-2019.zip",
+      "url": "https://opendata.pref.shizuoka.jp/dataset/7790/resource/40812/%E5%A4%A9%E7%AB%9C%E8%A8%88%E7%94%BB%E5%8C%BA20190331.zip",
+      "sha256": "ce12e30848bc4c88474b00b5d3b0259f6814df36338106a68bf9d6da0077e926"
+    },
+    {
+      "year": 2020,
+      "kind": "register",
+      "file": "register-2020.zip",
+      "url": "https://opendata.pref.shizuoka.jp/dataset/8195/resource/45461/%E6%A3%AE%E6%9E%97%E7%B0%BF20200331.zip",
+      "sha256": "bb90bc6e621d9549eecaa4bf47eea6e85bb4e4ab5249459883485e904d42326f"
+    },
+    {
+      "year": 2020,
+      "kind": "plan",
+      "file": "plan-2020.zip",
+      "url": "https://opendata.pref.shizuoka.jp/dataset/8199/resource/45469/%E5%A4%A9%E7%AB%9C%E6%A3%AE%E6%9E%97%E8%A8%88%E7%94%BB%E5%9B%B320200331.zip",
+      "sha256": "8def4df0db8c09bc7e4ec2990931cabb3c3795561206047b8e60ebdae53aea03"
+    },
+    {
+      "year": 2021,
+      "kind": "register",
+      "file": "register-2021.zip",
+      "url": "https://opendata.pref.shizuoka.jp/dataset/8835/resource/56616/%E9%9D%99%E5%B2%A1_%E6%A3%AE%E6%9E%97%E7%B0%BF20210331.zip",
+      "sha256": "cc9d7fca4f34bd008f83e8932a2d606a201e2914e6a2bd18e2b95783bb347b79"
+    },
+    {
+      "year": 2021,
+      "kind": "plan",
+      "file": "plan-2021.zip",
+      "url": "https://opendata.pref.shizuoka.jp/dataset/8838/resource/56620/%E5%A4%A9%E7%AB%9C%E6%A3%AE%E6%9E%97%E8%A8%88%E7%94%BB%E5%9B%B320210331.zip",
+      "sha256": "86829329024ae8fb30c25dd34cf85b40db61833152bc0097ce7c3200947a86b7"
+    },
+    {
+      "year": 2022,
+      "kind": "register",
+      "file": "register-2022.csv",
+      "url": "https://opendata.pref.shizuoka.jp/dataset/9583/resource/64900/%E5%A4%A9%E7%AB%9C_%E6%A3%AE%E6%9E%97%E7%B0%BF20220331.csv",
+      "sha256": "bec4fb55364b82d08c66e7ac4eda7d9970a3de9a83dda2b65094022bcccaf334"
+    },
+    {
+      "year": 2022,
+      "kind": "plan",
+      "file": "plan-2022.zip",
+      "url": "https://opendata.pref.shizuoka.jp/dataset/9587/resource/65256/%E5%A4%A9%E7%AB%9C%E6%A3%AE%E6%9E%97%E8%A8%88%E7%94%BB%E5%9B%B3_20220331.zip",
+      "sha256": "ebdb4bffbec53b9d44446db5acdfa50b9446051fd46218050a9517f3a23e8741"
+    },
+    {
+      "year": 2023,
+      "kind": "register",
+      "file": "register-2023.csv",
+      "url": "https://opendata.pref.shizuoka.jp/dataset/10158/resource/71622/%E5%A4%A9%E7%AB%9C_%E6%A3%AE%E6%9E%97%E7%B0%BF20230331.csv",
+      "sha256": "4c25976d70b98592c4e43241bcf87633daf63052cc78a9b03d12e360258f669b"
+    },
+    {
+      "year": 2023,
+      "kind": "plan",
+      "file": "plan-2023.zip",
+      "url": "https://opendata.pref.shizuoka.jp/dataset/10162/resource/71629/%E5%A4%A9%E7%AB%9C%E6%A3%AE%E6%9E%97%E8%A8%88%E7%94%BB%E5%8C%BA20230331.zip",
+      "sha256": "d23bd4928b3b638fb9d5a9f4c2657fed3019bf17652427bc17c4cf15d0d26ec0"
+    }
+  ]
+}

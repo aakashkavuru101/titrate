@@ -63,7 +63,7 @@ def covered_areas(dataset, support):
     return fsum(valid_areas), fsum(candidate_areas)
 
 
-def scenario_row(row, dataset, period, date_basis, remaining_fraction):
+def scenario_row(row, dataset, period, dates_usable, remaining_fraction):
     if row.status == "no_estimate":
         return row
     support = shape(row.common_support) if row.common_support is not None else None
@@ -76,7 +76,7 @@ def scenario_row(row, dataset, period, date_basis, remaining_fraction):
         or not isclose(support.area / 10_000, row.same_valid_area_ha, rel_tol=1e-9)
     ):
         raise ValueError(f"inventory estimate has invalid stock or support for {row.stand_uid}")
-    if date_basis != "observation":
+    if not dates_usable:
         reason = "inventory_dates_not_observations"
     elif not row.t0 <= period[0] <= period[1] <= row.t1:
         reason = "optical_dates_outside_interval"
@@ -108,7 +108,14 @@ def scenario_row(row, dataset, period, date_basis, remaining_fraction):
 
 
 def estimate_disturbance(
-    inventory_path, candidate_path, source_path, remaining_fraction, output, *, code_commit=None
+    inventory_path,
+    candidate_path,
+    source_path,
+    remaining_fraction,
+    output,
+    *,
+    allow_planning_dates=False,
+    code_commit=None,
 ):
     payload = inventory_path.read_bytes()
     inventory = EstimateBundle.model_validate_json(payload)
@@ -117,6 +124,7 @@ def estimate_disturbance(
     parameters = DisturbanceParameters(
         inventory_sha256=hashlib.sha256(payload).hexdigest(),
         remaining_fraction=remaining_fraction,
+        planning_dates_allowed=allow_planning_dates,
         code_commit=code_commit,
     )
     if output.suffix.lower() != ".json":
@@ -148,8 +156,10 @@ def estimate_disturbance(
         ):
             raise ValueError("candidate must use the inventory's north-up projected metric grid")
         period = candidate_period(dataset)
+        # Planning dates stay on the bundle, so the evaluator still refuses to score it.
+        dates_usable = inventory.date_basis == "observation" or allow_planning_dates
         estimates = [
-            scenario_row(row, dataset, period, inventory.date_basis, parameters.remaining_fraction)
+            scenario_row(row, dataset, period, dates_usable, parameters.remaining_fraction)
             for row in inventory.estimates
         ]
 

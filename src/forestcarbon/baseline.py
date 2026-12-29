@@ -49,6 +49,12 @@ def project_geometry(part, transformer):
     return projected
 
 
+def polygonal(geometry):
+    """Drop the points and lines left where polygons only touch."""
+    parts = getattr(geometry, "geoms", [geometry])
+    return union_all([part for part in parts if part.geom_type in {"Polygon", "MultiPolygon"}])
+
+
 def density(part, area_ha, factors):
     terms = []
     reasons = set()
@@ -122,14 +128,14 @@ def estimate(stand_uid, dates, before, after, min_coverage):
             right = after[right_index]
             if left.density_tc_ha is None or right.density_tc_ha is None:
                 continue
-            shared = left.geometry.intersection(right.geometry)
+            shared = polygonal(left.geometry.intersection(right.geometry))
             area_ha = shared.area / 10_000
             if area_ha > 0:
                 support.append(shared)
                 before_terms.append(area_ha * left.density_tc_ha)
                 after_terms.append(area_ha * right.density_tc_ha)
 
-    common = union_all(support)
+    common = polygonal(union_all(support))
     coverage = common.area / footprint.area
     if coverage > 1 and isclose(coverage, 1, abs_tol=1e-12):
         coverage = 1.0

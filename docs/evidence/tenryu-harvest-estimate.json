@@ -1,0 +1,59 @@
+{
+  "control": {
+    "area_ha": 76.0,
+    "before_tc": 6652.0,
+    "estimated": 32,
+    "not_estimated": {
+      "incomplete_optical_support": 2,
+      "incomplete_optical_support, partial_coverage": 1
+    },
+    "register_change_tc": 192.0,
+    "register_shows_growth": 32,
+    "satellite_change_tc": {
+      "0.15": -740.0,
+      "0.2": -494.0,
+      "0.3": -244.0
+    },
+    "satellite_loss_share": {
+      "0.15": 0.111,
+      "0.2": 0.074,
+      "0.3": 0.037
+    },
+    "satellite_shows_half_lost": 2,
+    "stands": 35
+  },
+  "cutoff": 0.2,
+  "date_basis": "planning_snapshot",
+  "lead": {
+    "area_ha": 29.6,
+    "before_tc": 2497.0,
+    "estimated": 28,
+    "not_estimated": {
+      "incomplete_optical_support": 3,
+      "insufficient_coverage, partial_coverage, unsupported_factor": 1,
+      "no_common_valid_area, partial_coverage, unsupported_factor": 3
+    },
+    "register_change_tc": -529.0,
+    "register_shows_growth": 19,
+    "satellite_change_tc": {
+      "0.15": -2095.0,
+      "0.2": -1954.0,
+      "0.3": -1665.0
+    },
+    "satellite_loss_share": {
+      "0.15": 0.839,
+      "0.2": 0.782,
+      "0.3": 0.667
+    },
+    "satellite_shows_half_lost": 25,
+    "stands": 35
+  },
+  "leads_sha256": "00ea82fff9be9d99c1cdd084d772b1a911b35c9c1150b3aee80c6db2ac447cf7",
+  "min_coverage": 0.9,
+  "register_history_sha256": "37576b57c44c043c70af511c698dc09459857117797fbe2ab3d2334305d8f55f",
+  "remaining_fraction": 0.0,
+  "review_status": "source_assumption",
+  "scene_list_sha256": "dae4cc6294ce86f34577fa60225a186a8052608ac323facca60656229443e39d",
+  "schema_version": 1,
+  "status": "scenario_only"
+}
