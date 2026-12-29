@@ -2,7 +2,7 @@
 
 from collections import Counter, defaultdict
 from datetime import date
-from math import fsum, sqrt
+from math import fsum, isclose, sqrt
 from random import Random
 from typing import Any, Literal
 
@@ -69,6 +69,88 @@ class ReferenceSet(Versioned):
         return self
 
 
+class AnnualStand(Contract, extra="ignore"):
+    stand_uid: Identifier
+    inventory_t0: date
+    inventory_t1: date
+    status: Literal["experimental", "no_estimate"]
+    b0_delta_tC: float | None
+    b2_delta_tC: float | None
+
+
+class AnnualComparison(Versioned, extra="ignore"):
+    model_id: Literal["B2-annual-stock-v1"]
+    temporal_resolution: Literal["annual"]
+    status: Literal["experimental", "blocked_no_comparable_stands"]
+    inventory_sha256: str = Field(pattern=r"^[0-9a-f]{64}$")
+    synthetic: bool
+    map_years: tuple[int, int]
+    stands: list[AnnualStand]
+
+    @model_validator(mode="after")
+    def validate_scope(self):
+        if not 1 <= self.map_years[0] < self.map_years[1] <= 9999:
+            raise ValueError("annual comparison years must be strictly ordered")
+        identities = set()
+        comparable = False
+        for row in self.stands:
+            key = (row.stand_uid, row.inventory_t0, row.inventory_t1)
+            if key in identities:
+                raise ValueError("duplicate annual comparison stand interval")
+            identities.add(key)
+            if row.status == "experimental":
+                comparable = True
+                if (
+                    (row.inventory_t0.year, row.inventory_t1.year) != self.map_years
+                    or row.b0_delta_tC is None
+                    or row.b2_delta_tC is None
+                ):
+                    raise ValueError("annual comparison row lacks matched years or stocks")
+        if comparable != (self.status == "experimental"):
+            raise ValueError("annual comparison status does not match its stand results")
+        return self
+
+    def summarize(self, pairs, baseline):
+        rows = {
+            (row.stand_uid, row.inventory_t0, row.inventory_t1): row
+            for row in self.stands
+            if row.status == "experimental"
+        }
+        baseline_rows = {(row.stand_uid, row.t0, row.t1): row for row in baseline.estimates}
+        differences = []
+        for pair in pairs:
+            key = (pair.stand_uid, pair.t0, pair.t1)
+            row = rows.get(key)
+            if row is not None:
+                inventory = baseline_rows[key]
+                delta = inventory.c1_tc - inventory.c0_tc
+                if not isclose(row.b0_delta_tC, delta, rel_tol=1e-12, abs_tol=1e-12):
+                    raise ValueError("annual comparison B0 change does not match the inventory")
+                differences.append(row.b2_delta_tC - delta)
+        return {
+            "model_id": self.model_id,
+            "status": self.status,
+            "temporal_resolution": self.temporal_resolution,
+            "map_years": self.map_years,
+            "common_pair_count": len(differences),
+            "disagreement_with_b0_tC": error_metrics(differences),
+        }
+
+
+def eligible_pairs(pairs):
+    included, excluded = [], Counter()
+    for pair in pairs:
+        if pair.split != "test":
+            excluded["outside_test_split"] += 1
+        elif not pair.independent:
+            excluded["not_independent"] += 1
+        elif pair.basis not in {"paired_fields", "repeat_lidar", "synthetic"}:
+            excluded["ineligible_reference_basis"] += 1
+        else:
+            included.append(pair)
+    return included, dict(excluded)
+
+
 def error_metrics(errors):
     if not errors:
         return None
@@ -102,25 +184,26 @@ def paired_improvement(groups, seed=0):
     return result
 
 
-def evaluate(reference: ReferenceSet, models: list[EstimateBundle]):
+def evaluate(
+    reference: ReferenceSet | None,
+    models: list[EstimateBundle],
+    *,
+    annual: AnnualComparison | None = None,
+):
     if not models:
         raise ValueError("at least one estimate bundle is required")
-    crs = metric_crs(reference.crs)
+    synthetic = reference.synthetic if reference is not None else models[0].synthetic
+    crs = metric_crs(reference.crs if reference is not None else models[0].analysis_crs)
     if len({model.model_id for model in models}) != len(models):
         raise ValueError("model IDs must be unique for comparison")
-    eligible = [
-        pair
-        for pair in reference.pairs
-        if pair.split == "test"
-        and pair.independent
-        and pair.basis in {"paired_fields", "repeat_lidar", "synthetic"}
-    ]
-    if not eligible:
-        raise ValueError("no eligible independent held-out paired reference data")
+    if annual is not None and annual.synthetic != synthetic:
+        raise ValueError("annual and paired comparisons must have matching data class")
+    reference_pairs = reference.pairs if reference is not None else []
+    eligible, reference_exclusions = eligible_pairs(reference_pairs)
     scores: dict[str, dict] = {}
     omissions: dict[str, dict] = {}
     for model in models:
-        if model.synthetic != reference.synthetic or metric_crs(model.analysis_crs) != crs:
+        if model.synthetic != synthetic or metric_crs(model.analysis_crs) != crs:
             raise ValueError("model and reference must have matching CRS and data class")
         rows = {(row.stand_uid, row.t0, row.t1): row for row in model.estimates}
         if len(rows) != len(model.estimates):
@@ -128,6 +211,9 @@ def evaluate(reference: ReferenceSet, models: list[EstimateBundle]):
         scores[model.model_id] = matched = {}
         omissions[model.model_id] = excluded = Counter()
         for pair in eligible:
+            if model.date_basis != "observation":
+                excluded["non_observation_date_basis"] += 1
+                continue
             row = rows.get((pair.stand_uid, pair.t0, pair.t1))
             if row is None or row.status == "no_estimate":
                 excluded["missing_estimate"] += 1
@@ -157,7 +243,7 @@ def evaluate(reference: ReferenceSet, models: list[EstimateBundle]):
         for key in sorted(common):
             by_event[pairs[key].event_class].append(rows[key][2])
         report[model_id] = {
-            "coverage": len(rows) / len(eligible),
+            "coverage": len(rows) / len(eligible) if eligible else None,
             "omissions": dict(omissions[model_id]),
             "C0_tC": error_metrics([row[0] for row in common_rows]),
             "C1_tC": error_metrics([row[1] for row in common_rows]),
@@ -174,11 +260,18 @@ def evaluate(reference: ReferenceSet, models: list[EstimateBundle]):
                 abs(scores[baseline][key][2]) - abs(scores[model.model_id][key][2])
             )
         comparisons[model.model_id] = paired_improvement(groups)
-    return {
+    if reference is None:
+        status = "blocked_reference_unavailable"
+    elif not eligible:
+        status = "blocked_no_eligible_pairs"
+    else:
+        status = "experimental" if common else "blocked_no_common_pairs"
+    result = {
         "schema_version": 1,
-        "status": "experimental" if common else "blocked_no_common_pairs",
-        "synthetic": reference.synthetic,
-        "reference_pair_count": len(reference.pairs),
+        "status": status,
+        "synthetic": synthetic,
+        "reference_pair_count": len(reference_pairs),
+        "reference_exclusions": reference_exclusions,
         "eligible_test_pair_count": len(eligible),
         "common_pair_count": len(common),
         "common_group_count": len({pairs[key].group for key in common}),
@@ -186,3 +279,8 @@ def evaluate(reference: ReferenceSet, models: list[EstimateBundle]):
         "comparison_baseline": baseline,
         "pairwise_against_baseline": comparisons,
     }
+    if annual is not None:
+        result["annual_comparison"] = annual.summarize(
+            (pairs[key] for key in sorted(common)), models[0]
+        )
+    return result

@@ -61,10 +61,13 @@ def log_benchmark(directory, report, report_path, report_sha256):
 
     tags = {
         "titrate.report_sha256": report_sha256,
-        "titrate.reference_sha256": report["reference_sha256"],
         "titrate.synthetic": str(report["synthetic"]).lower(),
         "titrate.scientific_status": report["status"],
     }
+    if report.get("reference_sha256"):
+        tags["titrate.reference_sha256"] = report["reference_sha256"]
+    if "annual_comparison" in report:
+        tags["titrate.annual_comparison_sha256"] = report["annual_comparison"]["sha256"]
     if report.get("code_commit"):
         tags["titrate.code_commit"] = report["code_commit"]
     for index, (model_id, identity) in enumerate(report["model_provenance"].items()):
@@ -82,7 +85,8 @@ def log_benchmark(directory, report, report_path, report_sha256):
         for index, model_id in enumerate(report["model_provenance"]):
             row = report["models"][model_id]
             prefix = f"model.{index}"
-            client.log_metric(run_id, f"{prefix}.coverage", row["coverage"], synchronous=True)
+            if row["coverage"] is not None:
+                client.log_metric(run_id, f"{prefix}.coverage", row["coverage"], synchronous=True)
             for group in METRIC_GROUPS:
                 for metric, value in (row[group] or {}).items():
                     client.log_metric(run_id, f"{prefix}.{group}.{metric}", value, synchronous=True)

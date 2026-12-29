@@ -13,8 +13,8 @@ from pyproj.exceptions import ProjError
 from shapely.errors import ShapelyError
 
 from . import __version__
-from .contracts import EstimateBundle, Source
-from .evaluation import ReferenceSet, evaluate
+from .contracts import BASELINE_MODEL_ID, EstimateBundle, Source
+from .evaluation import AnnualComparison, ReferenceSet, evaluate
 from .observability import Trace, code_commit, local_tracer
 from .pipeline import Run, canonical, file_hash, load_document, source_record, write_json
 from .register_audit import audit_register
@@ -60,8 +60,19 @@ def parser():
     benchmark = commands.add_parser(
         "evaluate", help="Compare estimates on qualified held-out pairs."
     )
-    benchmark.add_argument("--reference", type=Path, required=True)
-    benchmark.add_argument("--reference-source", type=Path, required=True)
+    reference_input = benchmark.add_mutually_exclusive_group(required=True)
+    reference_input.add_argument("--reference", type=Path)
+    reference_input.add_argument(
+        "--reference-unavailable",
+        action="store_true",
+        help="Save a blocked report when independent paired references are unavailable.",
+    )
+    benchmark.add_argument("--reference-source", type=Path)
+    benchmark.add_argument(
+        "--annual-comparison",
+        type=Path,
+        help="Include a local B2 report as year-level model disagreement.",
+    )
     benchmark.add_argument(
         "--estimate",
         action="append",
@@ -102,15 +113,21 @@ def parser():
 
 
 def evaluate_command(args):
-    asset = Source.model_validate(load_document(args.reference_source))
-    if asset.rights not in {"approved", "synthetic"} or "benchmark" not in asset.allowed_uses:
-        raise ValueError("reference is not approved for benchmark use")
-    reference_bytes = args.reference.read_bytes()
-    if hashlib.sha256(reference_bytes).hexdigest() != asset.sha256:
-        raise ValueError("reference checksum mismatch")
-    reference = ReferenceSet.model_validate_json(reference_bytes)
-    if reference.synthetic != (asset.rights == "synthetic"):
-        raise ValueError("reference manifest and data classification do not agree")
+    reference = None
+    reference_sha256 = None
+    if (args.reference is None) != (args.reference_source is None):
+        raise ValueError("--reference and --reference-source must be supplied together")
+    if args.reference is not None:
+        asset = Source.model_validate(load_document(args.reference_source))
+        if asset.rights not in {"approved", "synthetic"} or "benchmark" not in asset.allowed_uses:
+            raise ValueError("reference is not approved for benchmark use")
+        reference_bytes = args.reference.read_bytes()
+        if hashlib.sha256(reference_bytes).hexdigest() != asset.sha256:
+            raise ValueError("reference checksum mismatch")
+        reference = ReferenceSet.model_validate_json(reference_bytes)
+        if reference.synthetic != (asset.rights == "synthetic"):
+            raise ValueError("reference manifest and data classification do not agree")
+        reference_sha256 = asset.sha256
     models = []
     estimate_hashes = {}
     for path in args.estimate:
@@ -118,10 +135,21 @@ def evaluate_command(args):
         model = EstimateBundle.model_validate_json(payload)
         models.append(model)
         estimate_hashes[model.model_id] = hashlib.sha256(payload).hexdigest()
-    if any(source.sha256 == asset.sha256 for model in models for source in model.sources):
+    if any(source.sha256 == reference_sha256 for model in models for source in model.sources):
         raise ValueError("reference was also listed as an estimate input")
-    report = evaluate(reference, models)
-    report["reference_sha256"] = asset.sha256
+    annual = None
+    if args.annual_comparison is not None:
+        annual_bytes = args.annual_comparison.read_bytes()
+        annual = AnnualComparison.model_validate_json(annual_bytes)
+        if (
+            models[0].model_id != BASELINE_MODEL_ID
+            or annual.inventory_sha256 != estimate_hashes[BASELINE_MODEL_ID]
+        ):
+            raise ValueError("annual comparison must use the exact B0 bundle supplied first")
+    report = evaluate(reference, models, annual=annual)
+    if annual is not None:
+        report["annual_comparison"]["sha256"] = hashlib.sha256(annual_bytes).hexdigest()
+    report["reference_sha256"] = reference_sha256
     report["model_provenance"] = benchmark_provenance(models, source_record)
     if args.code_commit is not None:
         report["code_commit"] = args.code_commit
