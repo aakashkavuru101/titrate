@@ -1,0 +1,42 @@
+{
+  "by_cutoff": {
+    "0.15": {
+      "controls_flagged": 5,
+      "leads_supported": 44
+    },
+    "0.2": {
+      "controls_flagged": 5,
+      "leads_supported": 35
+    },
+    "0.3": {
+      "controls_flagged": 2,
+      "leads_supported": 26
+    }
+  },
+  "controls": 69,
+  "controls_measured": 69,
+  "cutoff": 0.2,
+  "leads": 69,
+  "leads_measured": 69,
+  "min_area_ha": 0.5,
+  "scene_count": 53,
+  "scene_list_sha256": "dae4cc6294ce86f34577fa60225a186a8052608ac323facca60656229443e39d",
+  "schema_version": 1,
+  "source_sha256": {
+    "plan-2024.zip": "92420cf3e465c085185bd4cbd6a623264151eca5395d600b63ac862e7b9a9bcf",
+    "plan-2025.zip": "78a5b06e375f1a04b5aa77f856ec4d0a3150aad2a45801754ea2602d1d5cc211",
+    "register-2024.csv": "d48fe4ff3c70917c69abf56c70b73bacd3a400be683472021a864b82bbf06223",
+    "register-2025.xlsx": "d9c70a3038a7950308a1ef482401be61a9d1f44330b7276f91d4388847fdd0a0"
+  },
+  "status": "leads_only",
+  "supported_area_ha": 40.2,
+  "supported_by_drop_year": {
+    "2018": 3,
+    "2019": 8,
+    "2020": 8,
+    "2021": 4,
+    "2022": 6,
+    "2023": 4,
+    "2024": 2
+  }
+}

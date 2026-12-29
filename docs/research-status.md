@@ -32,7 +32,7 @@ review before any source can qualify for the independent change benchmark.
 | --- | --- | --- |
 | Repository and environment | Public GitHub repository, Linux CI on each phase PR, a cross-platform `uv.lock`, and macOS ARM dependency pins. | Confirm clean installs on the release platforms and plugin operation. |
 | Real B0 sample | Verified original checksums, CRS and join counts. Two-stand pilot selected on unchanged polygons. The [source-backed assumption](specs/b0-source-assumption.md) runs through the full pipeline. The change it reports is modelled growth. | Observed before and after inputs. The forestry review remains open for bark, moisture basis and fit to actual stands. |
-| Optical and comparator work | Seasonal composites, B1 and B2 run on synthetic inputs. | Pinned real imagery and quality masks, comparable dates and support, real B1/B2 runs. |
+| Optical and comparator work | Seasonal composites, B1 and B2 run on synthetic inputs. A [clear-cut screen](specs/clearcut-leads.md) on real Sentinel-2 scenes supports 35 of 69 replanted Tenryu stands as leads. | Pinned real imagery and quality masks, comparable dates and support, real B1/B2 runs. |
 | Harvest-loss benchmark | Evaluation harness including a synthetic report. No qualified real pairs in the workspace. | Eligible independent pairs, frozen splits and thresholds, complete lineage review and matching prediction artifacts. |
 | Model and release | Package intended for experimental local use. | CPU training only after the reference gate, independent evaluation, practitioner workflow, and reviewed release rights. |
 

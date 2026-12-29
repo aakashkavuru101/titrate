@@ -58,6 +58,8 @@ Exit code 2 covers `blocked_no_accepted_pairs` and `blocked_no_harvest_pairs` in
 
 ## Source discoveries and remaining evidence
 
+The later [clear-cut screen](clearcut-leads.md) lists Tenryu stands where existing field or LiDAR observations would be most useful. Its leads are not qualified pairs.
+
 **Zero qualified Tenryu harvest pairs established in this phase.** These findings use publisher pages and method documents. The review did not examine or accept plot-level records.
 
 | Lead | Evidence and next acquisition boundary |

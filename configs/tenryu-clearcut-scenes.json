@@ -1,0 +1,225 @@
+{
+ "schema_version": 1,
+ "collection": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a",
+ "selection": "Up to three least-cloudy dates per year on MGRS tiles 53SQU and 53SQV, 15 April to 31 October, scene cloud cover below 30 percent.",
+ "excluded": [
+  {
+   "id": "S2A_53SQU_20221002_0_L2A",
+   "reason": "Metadata says the reflectance offset was not applied, but the dark-pixel level shows that it was."
+  }
+ ],
+ "scenes": [
+  {
+   "year": 2017,
+   "id": "S2A_53SQU_20170809_0_L2A"
+  },
+  {
+   "year": 2017,
+   "id": "S2A_53SQV_20170508_0_L2A"
+  },
+  {
+   "year": 2017,
+   "id": "S2A_53SQV_20170925_0_L2A"
+  },
+  {
+   "year": 2017,
+   "id": "S2B_53SQU_20171010_0_L2A"
+  },
+  {
+   "year": 2017,
+   "id": "S2B_53SQU_20171023_0_L2A"
+  },
+  {
+   "year": 2017,
+   "id": "S2B_53SQV_20171010_0_L2A"
+  },
+  {
+   "year": 2018,
+   "id": "S2A_53SQV_20180625_0_L2A"
+  },
+  {
+   "year": 2018,
+   "id": "S2B_53SQU_20180421_1_L2A"
+  },
+  {
+   "year": 2018,
+   "id": "S2B_53SQU_20180428_0_L2A"
+  },
+  {
+   "year": 2018,
+   "id": "S2B_53SQU_20180826_1_L2A"
+  },
+  {
+   "year": 2018,
+   "id": "S2B_53SQV_20180421_1_L2A"
+  },
+  {
+   "year": 2018,
+   "id": "S2B_53SQV_20180428_0_L2A"
+  },
+  {
+   "year": 2019,
+   "id": "S2A_53SQU_20190915_1_L2A"
+  },
+  {
+   "year": 2019,
+   "id": "S2A_53SQV_20190508_1_L2A"
+  },
+  {
+   "year": 2019,
+   "id": "S2A_53SQV_20190915_0_L2A"
+  },
+  {
+   "year": 2019,
+   "id": "S2B_53SQU_20191013_1_L2A"
+  },
+  {
+   "year": 2019,
+   "id": "S2B_53SQU_20191030_0_L2A"
+  },
+  {
+   "year": 2019,
+   "id": "S2B_53SQV_20191010_0_L2A"
+  },
+  {
+   "year": 2020,
+   "id": "S2A_53SQU_20200502_1_L2A"
+  },
+  {
+   "year": 2020,
+   "id": "S2A_53SQV_20200425_1_L2A"
+  },
+  {
+   "year": 2020,
+   "id": "S2A_53SQV_20200502_1_L2A"
+  },
+  {
+   "year": 2020,
+   "id": "S2B_53SQU_20200430_1_L2A"
+  },
+  {
+   "year": 2020,
+   "id": "S2B_53SQU_20200815_1_L2A"
+  },
+  {
+   "year": 2020,
+   "id": "S2B_53SQV_20200430_1_L2A"
+  },
+  {
+   "year": 2021,
+   "id": "S2A_53SQU_20210430_1_L2A"
+  },
+  {
+   "year": 2021,
+   "id": "S2A_53SQU_20210828_1_L2A"
+  },
+  {
+   "year": 2021,
+   "id": "S2A_53SQU_20210924_1_L2A"
+  },
+  {
+   "year": 2021,
+   "id": "S2A_53SQV_20210420_2_L2A"
+  },
+  {
+   "year": 2021,
+   "id": "S2A_53SQV_20210430_0_L2A"
+  },
+  {
+   "year": 2021,
+   "id": "S2A_53SQV_20210828_0_L2A"
+  },
+  {
+   "year": 2022,
+   "id": "S2A_53SQU_20220701_0_L2A"
+  },
+  {
+   "year": 2022,
+   "id": "S2A_53SQU_20220803_0_L2A"
+  },
+  {
+   "year": 2022,
+   "id": "S2A_53SQV_20220425_0_L2A"
+  },
+  {
+   "year": 2022,
+   "id": "S2A_53SQV_20221002_0_L2A"
+  },
+  {
+   "year": 2022,
+   "id": "S2B_53SQV_20220530_0_L2A"
+  },
+  {
+   "year": 2023,
+   "id": "S2A_53SQU_20231017_0_L2A"
+  },
+  {
+   "year": 2023,
+   "id": "S2A_53SQU_20231024_0_L2A"
+  },
+  {
+   "year": 2023,
+   "id": "S2A_53SQU_20231027_0_L2A"
+  },
+  {
+   "year": 2023,
+   "id": "S2A_53SQV_20230420_0_L2A"
+  },
+  {
+   "year": 2023,
+   "id": "S2A_53SQV_20230427_0_L2A"
+  },
+  {
+   "year": 2023,
+   "id": "S2A_53SQV_20230517_0_L2A"
+  },
+  {
+   "year": 2024,
+   "id": "S2A_53SQU_20240504_0_L2A"
+  },
+  {
+   "year": 2024,
+   "id": "S2A_53SQU_20240723_0_L2A"
+  },
+  {
+   "year": 2024,
+   "id": "S2A_53SQV_20240504_0_L2A"
+  },
+  {
+   "year": 2024,
+   "id": "S2A_53SQV_20240511_0_L2A"
+  },
+  {
+   "year": 2024,
+   "id": "S2B_53SQU_20241013_0_L2A"
+  },
+  {
+   "year": 2024,
+   "id": "S2B_53SQV_20240705_0_L2A"
+  },
+  {
+   "year": 2025,
+   "id": "S2A_53SQV_20250421_1_L2A"
+  },
+  {
+   "year": 2025,
+   "id": "S2B_53SQU_20250908_0_L2A"
+  },
+  {
+   "year": 2025,
+   "id": "S2B_53SQU_20251028_0_L2A"
+  },
+  {
+   "year": 2025,
+   "id": "S2C_53SQU_20250605_0_L2A"
+  },
+  {
+   "year": 2025,
+   "id": "S2C_53SQV_20250419_0_L2A"
+  },
+  {
+   "year": 2025,
+   "id": "S2C_53SQV_20250605_0_L2A"
+  }
+ ]
+}
