@@ -4,7 +4,7 @@
   "candidate_sha256": "a1f0d355e961f96a09cd3be7789d9a648c0ec31ff654f1f945e8fb8fbf054df5",
   "factors_sha256": "b817583e9eb8de33044ebf56411f5d363030aad6ac2f41c79baaf7c67eb40b9e",
   "volume_basis": "m3_total",
-  "volume_evidence": "Register volume equals reported area times Shizuoka's published yield-table volume per hectare within 1 m3 for every testable sugi and hinoki plantation record in 2024 and 2025. See docs/evidence/tenryu-volume-basis-2024-2025.json. Shizuoka's 2021 attribute definition also gives register volume in m3, summed over rows.",
+  "volume_evidence": "Register volume equals reported area times Shizuoka's published yield-table volume per hectare within 1 m3 for every testable sugi and hinoki plantation record in 2024 and 2025. See docs/evidence/tenryu-volume-basis-2024-2025.json.",
   "coefficient_evidence": "The MOE manual takes species, age and stock (defined as stem volume) from the forest register and multiplies the stock by these coefficients, pp. 5, 9 and 16: https://policies.env.go.jp/earth/ghg-santeikohyo/files/manual/99_appendix_forest_carbon_changes.pdf. The values match Table 6-21, p. 6-15, of the 2026 national inventory document: https://www.env.go.jp/content/000398404.pdf#page=15",
   "coefficient_source_page": "https://policies.env.go.jp/earth/ghg-santeikohyo/files/manual/99_appendix_forest_carbon_changes.pdf#page=16",
   "coefficient_attribution": "Source: Japan Ministry of the Environment, forest carbon stock change manual, Table 3. Sugi and hinoki rows selected and converted to JSON by Titrate.",

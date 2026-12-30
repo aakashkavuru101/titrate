@@ -54,6 +54,18 @@ class BaselineTest(unittest.TestCase):
         self.assertIsNone(missing.delta_tc)
         self.assertIn("missing_volume", missing.reasons)
 
+    def test_touching_polygons_leave_only_areas_in_the_common_support(self):
+        left, right = box(0, 0, 100, 100), box(100, 0, 200, 100)
+        step = box(0, 0, 100, 100).union(box(100, 0, 150, 50))
+        before = snapshot("2024-03-31", part("a", left, 300), part("b", right, 300))
+        after = snapshot(
+            "2025-03-31", part("c", step, 300), part("d", self.area.difference(step), 300)
+        )
+        result = self.result(before, after)
+        self.assertIn(result.common_support["type"], {"Polygon", "MultiPolygon"})
+        self.assertAlmostEqual(result.same_valid_area_ha, 2)
+        self.assertAlmostEqual(result.c0_tc, 180)
+
     def test_split_merge_common_support(self):
         before = snapshot("2024-03-31", part("before", self.area, 600))
         after = snapshot(

@@ -184,6 +184,7 @@ DISTURBANCE_MODEL_ID = "B1-optical-v1"
 class DisturbanceParameters(Contract):
     inventory_sha256: str = Field(pattern=r"^[0-9a-f]{64}$")
     remaining_fraction: Fraction
+    planning_dates_allowed: bool = False
     code_commit: str | None = Field(default=None, pattern=r"^(?:[0-9a-f]{40}|[0-9a-f]{64})$")
 
 

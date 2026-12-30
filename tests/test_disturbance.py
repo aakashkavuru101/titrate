@@ -74,7 +74,7 @@ class DisturbanceTest(unittest.TestCase):
             )
         )
 
-    def scenario(self, output="b1.json", fraction="0.25"):
+    def scenario(self, output="b1.json", *options, fraction="0.25"):
         return main(
             [
                 "estimate-disturbance",
@@ -88,6 +88,7 @@ class DisturbanceTest(unittest.TestCase):
                 fraction,
                 "--output",
                 str(self.root / output),
+                *options,
             ]
         )
 
@@ -158,6 +159,17 @@ class DisturbanceTest(unittest.TestCase):
         row = json.loads((self.root / "planning.json").read_bytes())["estimates"][0]
         self.assertEqual(row["status"], "no_estimate")
         self.assertIn("inventory_dates_not_observations", row["reasons"])
+
+    def test_planning_scenario_needs_an_explicit_choice_and_stays_labelled(self):
+        self.raster()
+        inventory = json.loads(self.inventory.read_bytes())
+        inventory["date_basis"] = "planning_snapshot"
+        self.inventory.write_text(json.dumps(inventory))
+        self.assertEqual(self.scenario("planning.json", "--allow-planning-dates"), 0)
+        bundle = json.loads((self.root / "planning.json").read_bytes())
+        self.assertAlmostEqual(bundle["estimates"][0]["delta_tC"], -60.75)
+        self.assertEqual(bundle["date_basis"], "planning_snapshot")
+        self.assertTrue(bundle["b1_parameters"]["planning_dates_allowed"])
 
     def test_no_candidate_gives_no_loss_scenario(self):
         self.raster((0, 0))

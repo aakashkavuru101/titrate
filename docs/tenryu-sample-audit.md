@@ -103,7 +103,8 @@ cross-year inventory identity, parcel boundaries, stock change, or harvest execu
 Versions of a planning polygon can change independently of living biomass.
 
 The older prefectural attribute definition gives hectares for register area and cubic metres
-for register volume summed across the rows of a subcompartment. This supports the likely units.
+for register volume summed across the rows of a subcompartment. Later checks found that the map's volume
+field [holds per-hectare values](specs/harvest-estimate.md#map-volumes-are-not-totals).
 The current packages still require confirmation that the `材積` definition and its volume basis
 are compatible with the candidate wood-density factors, especially for components linked to
 multiple or overlapping polygons. This audit produced no carbon estimate. The [B0 guide](tenryu-b0.md)

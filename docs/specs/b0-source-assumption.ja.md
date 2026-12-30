@@ -24,7 +24,7 @@
 
 | 確認事項 | 結果 | 状態 |
 | --- | --- | --- |
-| `材積` は各行の総量か | 総量です。下記の材積の確認を参照してください。静岡県の 2021 年版属性定義書も、森林簿の材積を m³ とし、各行を合計しています。[属性定義書](https://opendata.pref.shizuoka.jp/dataset/8836/resource/63999/%E6%A3%AE%E6%9E%97%E8%A8%88%E7%94%BB%E5%9B%B320210331_%E5%B1%9E%E6%80%A7%E5%AE%9A%E7%BE%A9%E6%9B%B8.pdf#page=1) | 確認済み |
+| `材積` は各行の総量か | 総量です。下記の材積の確認を参照してください。以前の版では静岡県の 2021 年版属性定義書も根拠に挙げていました。この文書が説明しているのは計画図の材積項目で、実際には [ha 当たりの値](harvest-estimate.ja.md#計画図の材積は総量ではない)が入っています。 | 確認済み |
 | 係数を森林簿の材積に適用できるか | 環境省のマニュアルは、蓄積を幹材積と定義し、森林簿から取得した蓄積にこの係数を掛けます。値は 2026 年の国家インベントリ文書の表 6-21 と一致します。[マニュアル 5、9、16 ページ](https://policies.env.go.jp/earth/ghg-santeikohyo/files/manual/99_appendix_forest_carbon_changes.pdf#page=9) · [インベントリ文書 6-15 ページ](https://www.env.go.jp/content/000398404.pdf#page=15) | 公的な算定方法が支持 |
 | 資料を再利用できるか | 森林簿と計画図は原則として CC BY 4.0 です。環境省のコンテンツには公共データ利用規約（第1.0版）が適用され、同規約は CC BY 4.0 との互換性を明記しています。いずれも出典と加工の表示が必要です。[静岡県の利用規約 第 4 項](https://opendata.pref.shizuoka.jp/privacy.html) · [環境省の利用条件](https://www.env.go.jp/mail.html) · [公共データ利用規約](https://www.digital.go.jp/resources/open_data/public_data_license_v1.0) | 公開された規約が支持 |
 | 材積に樹皮を含むか | 静岡県の収穫表について明記した資料は見つかっていません。 | 未確認 |
