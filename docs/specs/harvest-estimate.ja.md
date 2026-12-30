@@ -96,3 +96,6 @@ uv run --no-sync python scripts/estimate-tenryu-clearcuts.py \
 1. 製品仕様 §8 に従い、炭素変化量に不確実性の区間を付ける。
 2. LiDAR が使える林分では、[換算方法の候補](height-to-carbon.ja.md)を使い、伐開前のモデル値を実測に基づく値に置き換える。
 3. 事前に選んだ候補だけでなく、すべてのスギ・ヒノキ林分を調べ、見落としと誤検出を測る。
+
+NBR 閾値と光学観測の欠損の影響は、次のフェーズの
+[条件付きシナリオ範囲](harvest-scenario-bounds.ja.md)で示します。
