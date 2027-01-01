@@ -103,3 +103,6 @@ Sources: forest registers and planning maps, Shizuoka Prefecture, CC BY 4.0. Con
 1. Attach an uncertainty interval to the carbon change, as product specification §8 requires.
 2. Replace the modelled "before" stock with a measured one where LiDAR allows it, using the [candidate height method](height-to-carbon.md).
 3. Search all sugi and hinoki stands, not only the preselected leads, to measure missed and false detections.
+
+The next phase quantifies threshold and missing-coverage effects in a separate
+[conditional scenario bounds report](harvest-scenario-bounds.md).
